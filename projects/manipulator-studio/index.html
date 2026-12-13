@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TOPIUM Manipulator Studio | t8pium</title>
-<meta name="description" content="An interactive planar robotics workbench for kinematics, collision detection, RRT-Connect planning and trajectory analysis." />
+<meta name="description" content="Interactive 3R baseball pickup with a parallel gripper, full-pose inverse kinematics and collision checks for the moving payload." />
 <meta name="theme-color" content="#0b0d10" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="TOPIUM Manipulator Studio | t8pium" />
-<meta property="og:description" content="Explore how a robot reaches a target, avoids obstacles and moves through time." />
+<meta property="og:description" content="Watch a planar arm grasp a baseball and bring it home along a collision-checked path." />
 <meta property="og:url" content="https://t8pium.github.io/projects/manipulator-studio/" />
 <meta property="og:image" content="https://t8pium.github.io/assets/manipulator-studio/studio.png" />
 <meta property="og:image:alt" content="TOPIUM Manipulator Studio with a three-link arm and joint velocity plots." />
@@ -31,30 +31,52 @@
 <section class="page-hero">
 <div class="shell page-hero__grid">
 <div><a class="back-link" href="/#work">← Back to selected work</a>
-<p class="page-eyebrow">Project / Robotics software · v1.0.0</p>
+<p class="page-eyebrow">Project / Robotics software · v1.1.0</p>
 <h1>TOPIUM Manipulator Studio</h1>
-<p>Choose a two- or three-link arm, drag its target and see how the joints move. Add an obstacle to find out whether the arm can still reach the same point.</p>
+<p>Can a robot bring a baseball home without hitting anything? Drag the ball, then watch the arm reach, close its jaws and carry the ball back to its starting pose.</p>
 <div class="hero-actions">
   <a class="button button--primary" href="https://t8pium.github.io/topium-manipulator-studio/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
   <a class="text-link" href="https://github.com/t8pium/topium-manipulator-studio">Repository <span aria-hidden="true">↗</span></a>
-  <a class="text-link" href="https://github.com/t8pium/topium-manipulator-studio/blob/main/demo/index.html">Offline HTML <span aria-hidden="true">↗</span></a>
+  <a class="text-link" href="https://t8pium.github.io/topium-manipulator-studio/TOPIUM-Manipulator-Studio.html" download="TOPIUM-Manipulator-Studio.html">Offline HTML <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <aside class="page-panel">
   <figure>
     <div class="page-panel__cover gallery-card__cover">
-      <a href="/assets/manipulator-studio/studio.png" aria-label="Open the simulator screenshot at full size"><img alt="Three-link arm, tool target and joint velocity curves in the Pick and place example." src="/assets/manipulator-studio/studio.png" width="1440" height="900" decoding="async" /></a>
+      <a href="/assets/manipulator-studio/studio.png" aria-label="Open the simulator screenshot at full size"><img alt="Three-link arm at home with a baseball above it and two planned paths." src="/assets/manipulator-studio/studio.png" width="1440" height="900" decoding="async" /></a>
     </div>
-    <figcaption class="cover-caption">Pick and place · The three colours match each joint to its velocity curve.</figcaption>
+    <figcaption class="cover-caption">Gold traces the open approach. Cyan traces the loaded return.</figcaption>
   </figure>
   <div class="page-panel__body"><dl>
     <div><dt>Models</dt><dd>2R / 3R planar manipulators</dd></div>
-    <div><dt>Release</dt><dd>v1.0.0 · December 2026</dd></div>
+    <div><dt>Release</dt><dd>v1.1.0 · December 2026</dd></div>
     <div><dt>Runs in</dt><dd>Browser · GitHub Pages or offline</dd></div>
   </dl></div>
 </aside>
 </div></section>
 <section class="page-content shell studio-study">
+  <div class="page-section-grid">
+    <h2>Picking up the ball</h2>
+    <div>
+      <p>In <strong>Pick and place</strong>, set the baseball to X = −1.4 m and Y = 1.3 m. Wait for <strong>Path validated</strong> and press <strong>Play</strong>. At 3.1 seconds the ball is behind the base and the gripper is holding it still.</p>
+      <figure>
+        <a href="/assets/manipulator-studio/behind.png" aria-label="Open the negative-X grasp at full size"><img alt="The arm reaches left of its base. The inspector shows the baseball between closed parallel jaws." src="/assets/manipulator-studio/behind.png" width="1440" height="900" loading="lazy" decoding="async" /></a>
+        <figcaption class="cover-caption">The 73.2 mm gap matches the diameter of the ball. The wrist stops while the fingers close.</figcaption>
+      </figure>
+      <p>The solver places the wrist 140 mm behind the ball along the chosen heading. Joints 1, 2 and 3 position and orient the tool. A separate command changes the distance between the fingers.</p>
+    </div>
+  </div>
+  <div class="page-section-grid">
+    <h2>Carrying it home</h2>
+    <div>
+      <p>On the way out, the planner treats the stationary ball as an obstacle. On the way back, it computes the ball centre from the wrist pose and checks the entire sweep against the links, circles and rectangles. A blocked return prevents playback.</p>
+      <figure>
+        <a href="/assets/manipulator-studio/carry.png" aria-label="Open the loaded return at full size"><img alt="The default 3R arm holds the baseball during the cyan return leg. The gripper close-up shows both fingers touching the ball." src="/assets/manipulator-studio/carry.png" width="1440" height="900" loading="lazy" decoding="async" /></a>
+        <figcaption class="cover-caption">Default pickup at 4.0 s. The ball stays fixed in the gripper frame as the wrist turns.</figcaption>
+      </figure>
+      <p>With the original settings the arm returns to 69°, −86° and −43° and releases at approximately (1.605, 0.148) m. Play again to grasp in place, drag the ball for another pickup or select <strong>Reset</strong> to restore the demonstration.</p>
+    </div>
+  </div>
   <div class="page-section-grid">
     <h2>Why plan a path?</h2>
     <div>
@@ -87,7 +109,7 @@
           <figcaption class="cover-caption">Workspace analysis · 24,000 samples</figcaption>
         </figure>
         <figure class="studio-phone">
-          <a href="/assets/manipulator-studio/mobile.png" aria-label="Open the full mobile screenshot"><img alt="Mobile simulator with the robot canvas above the motion plots and playback controls." src="/assets/manipulator-studio/mobile.png" width="390" height="1997" loading="lazy" decoding="async" /></a>
+          <a href="/assets/manipulator-studio/mobile.png" aria-label="Open the full mobile screenshot"><img alt="The phone view shows the ball in the gripper, phase timeline and velocity plots." src="/assets/manipulator-studio/mobile.png" width="390" height="2081" loading="lazy" decoding="async" /></a>
           <figcaption class="cover-caption">Mobile view · Tap to expand</figcaption>
         </figure>
       </div>
@@ -97,13 +119,13 @@
   <div class="page-section-grid">
     <h2>Validation</h2>
     <div>
-      <p>The <a href="https://github.com/t8pium/topium-manipulator-studio/actions/runs/49147162969">first GitHub Pages build</a> passed 64 engine and component tests and 10 Chromium tests. The checks compare the Jacobian and trajectory derivatives with finite differences and test for collisions between otherwise clear poses.</p>
+      <p>The <a href="https://github.com/t8pium/topium-manipulator-studio/actions/runs/49165215390">v1.1 test run</a> passed 90 engine and component tests and 14 Chromium tests. Two browser tests drag the ball behind the base and measure jaw separation, clearance and attachment through playback at desktop and phone widths.</p>
       <p>The offline check ran without network access and exported 361 samples from a six-second trajectory at 60 Hz, including both endpoints. See the <a href="https://github.com/t8pium/topium-manipulator-studio/blob/main/docs/VALIDATION.md">validation report</a> and <a href="https://github.com/t8pium/topium-manipulator-studio/blob/main/docs/ENGINEERING_MATH.md">engineering derivations</a>.</p>
     </div>
   </div>
   <div class="page-section-grid">
     <h2>Scope and limitations</h2>
-    <div><p>This planar kinematic model omits motor torque, inertia and friction. A finite search can miss a feasible route, and the resulting path has no global optimality guarantee. Simulated clearance alone cannot establish physical robot safety.</p></div>
+    <div><p>The model assumes a rigid grasp and a ball that stays where released. It omits gravity, deformation, contact forces, motor torque, inertia and friction. A finite search can miss a feasible route, and the resulting path has no global optimality guarantee. Simulated clearance alone cannot establish physical robot safety.</p></div>
   </div>
   <div class="page-section-grid"><h2>Stack</h2><div><div class="detail-tags"><span>TypeScript</span><span>React</span><span>Vite</span><span>SVG</span><span>Vitest</span><span>Playwright</span><span>GitHub Actions</span></div></div></div>
 </section></main>
