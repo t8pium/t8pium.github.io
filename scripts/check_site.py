@@ -12,6 +12,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'.git', '_site', 'node_modules'}
 ORIGIN = 'https://t8pium.github.io'
+# Project Pages share this host but are deployed from their own repositories.
+# Only these exact entry URLs are external to the portfolio's static export.
+PROJECT_PAGES = frozenset({ORIGIN + '/topium-manipulator-studio/'})
 
 class Page(HTMLParser):
     def __init__(self, source: str):
@@ -34,7 +37,7 @@ def site_files(root=ROOT):
 def resolve_local(source: Path, href: str, root=ROOT):
     url = urlsplit(href)
     if url.scheme or url.netloc:
-        if f'{url.scheme}://{url.netloc}' != ORIGIN:
+        if f'{url.scheme}://{url.netloc}' != ORIGIN or href in PROJECT_PAGES:
             return None
     raw = unquote(url.path)
     target = root / raw.lstrip('/') if raw.startswith('/') else source.parent / raw
