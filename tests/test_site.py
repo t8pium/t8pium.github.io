@@ -16,6 +16,37 @@ class SiteTests(unittest.TestCase):
     def test_relative_links_resolve_from_nested_routes(self):
         source=ROOT/'projects/fvg-predictive-strength/experiments/01-raw-fill/index.html'
         self.assertEqual(resolve_local(source,'../../')[0],ROOT/'projects/fvg-predictive-strength/index.html')
+    def test_project_deployment_boundary(self):
+        source=ROOT/'index.html'
+        origin='https://t8pium.github.io'
+        demo=origin+'/topium-manipulator-studio/'
+        self.assertIsNone(resolve_local(source,demo))
+        self.assertEqual(resolve_local(source,origin+'/projects/manipulator-studio/')[0],
+                         ROOT/'projects/manipulator-studio/index.html')
+        for invalid in (demo+'missing.html',origin+'/topium-manipulator-studi0/'):
+            target,_=resolve_local(source,invalid)
+            self.assertFalse(target.is_file())
+    def test_manipulator_studio_links_and_evidence(self):
+        demo='https://t8pium.github.io/topium-manipulator-studio/'
+        repo='https://github.com/t8pium/topium-manipulator-studio'
+        for name in ('index.html','projects/manipulator-studio/index.html'):
+            page=(ROOT/name).read_text(encoding='utf-8')
+            parsed=Page(page)
+            links=[a.get('href') for tag,a in parsed.tags if tag=='a']
+            self.assertEqual(links.count(demo),1)
+            self.assertIn(repo,links)
+            self.assertIn('Live Demo',page)
+            self.assertNotIn('manipulator-studio-cover.svg',page)
+            self.assertNotIn('deployment pending',page.lower())
+            images={a['src']:a for tag,a in parsed.tags if tag=='img'}
+            files=['studio'] if name=='index.html' else ['studio','planning','workspace','mobile']
+            for file in files:
+                src='/assets/manipulator-studio/'+file+'.png'
+                self.assertTrue(images[src].get('alt'))
+                png=(ROOT/src.lstrip('/')).read_bytes()
+                self.assertEqual(png[:8],bytes.fromhex('89504e470d0a1a0a'))
+                for offset,attr in [(16,'width'),(20,'height')]:
+                    self.assertEqual(int(images[src][attr]),int.from_bytes(png[offset:offset+4],'big'))
     def test_published_snapshots_have_not_changed(self):
         manifest=json.loads((ROOT/'docs/research-snapshot-sha256.json').read_text())
         for name,digest in manifest.items():

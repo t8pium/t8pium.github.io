@@ -1519,3 +1519,53 @@ a:hover {
     min-height: 32px;
   }
 }
+
+/* Preserve the full 16:10 simulator view inside the existing 16:9 card. */
+[data-project="manipulator-studio"] .work-card__media img {
+  object-fit: contain;
+}
+[data-project="manipulator-studio"] .work-card__actions {
+  flex-wrap: wrap;
+  gap: 0 0.85rem;
+}
+[data-project="manipulator-studio"] .work-card__actions a {
+  gap: 0.28rem;
+}
+.studio-study figure {
+  margin-top: 1.4rem;
+}
+.studio-study figure a {
+  display: block;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.studio-study figure a:hover {
+  border-color: var(--accent);
+}
+.studio-study figure img {
+  width: 100%;
+}
+.studio-study .cover-caption {
+  font-size: var(--small);
+}
+.studio-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.29fr);
+  gap: var(--space-2);
+}
+.studio-phone img {
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top;
+}
+@media (max-width: 600px) {
+  .studio-views {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .studio-phone {
+    max-width: 15rem;
+    justify-self: center;
+  }
+}
