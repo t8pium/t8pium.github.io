@@ -14,7 +14,10 @@ EXCLUDED = {'.git', '_site', 'node_modules'}
 ORIGIN = 'https://t8pium.github.io'
 # Project Pages share this host but are deployed from their own repositories.
 # Only these exact entry URLs are external to the portfolio's static export.
-PROJECT_PAGES = frozenset({ORIGIN + '/topium-manipulator-studio/'})
+PROJECT_PAGES = frozenset({
+    ORIGIN + '/topium-manipulator-studio/',
+    ORIGIN + '/topium-manipulator-studio/TOPIUM-Manipulator-Studio.html',
+})
 
 class Page(HTMLParser):
     def __init__(self, source: str):

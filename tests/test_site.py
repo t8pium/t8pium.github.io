@@ -21,6 +21,12 @@ class SiteTests(unittest.TestCase):
         origin='https://t8pium.github.io'
         demo=origin+'/topium-manipulator-studio/'
         self.assertIsNone(resolve_local(source,demo))
+        standalone=demo+'TOPIUM-Manipulator-Studio.html'
+        self.assertIsNone(resolve_local(source,standalone))
+        case=(ROOT/'projects/manipulator-studio/index.html').read_text(encoding='utf-8')
+        self.assertIn('href="'+standalone+'" download="TOPIUM-Manipulator-Studio.html"',case)
+        self.assertIn('v1.1.0',case)
+        self.assertIn('73.2 mm',case)
         self.assertEqual(resolve_local(source,origin+'/projects/manipulator-studio/')[0],
                          ROOT/'projects/manipulator-studio/index.html')
         for invalid in (demo+'missing.html',origin+'/topium-manipulator-studi0/'):
@@ -39,7 +45,7 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('manipulator-studio-cover.svg',page)
             self.assertNotIn('deployment pending',page.lower())
             images={a['src']:a for tag,a in parsed.tags if tag=='img'}
-            files=['studio'] if name=='index.html' else ['studio','planning','workspace','mobile']
+            files=['studio'] if name=='index.html' else ['studio','planning','workspace','mobile','behind','carry']
             for file in files:
                 src='/assets/manipulator-studio/'+file+'.png'
                 self.assertTrue(images[src].get('alt'))
