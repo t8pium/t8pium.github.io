@@ -34,7 +34,7 @@ The build validates all pages and exports production assets to `_site/`. GitHub 
 - `research.css` — study tables, experiment links, commands and evidence summaries.
 - `report.css` — the long-form standalone research report.
 - `script.js` — progressive enhancements for mobile navigation, section indication, and the selected-work rail. Core content and horizontal scrolling remain usable without JavaScript.
-- `projects/` — four software/hardware case studies plus the FVG study and ten methodology/experiment pages.
+- `projects/` — five software/hardware case studies plus the FVG study and ten methodology/experiment pages.
 - `writing/` — six **working outlines**, explicitly identified as such.
 - `fvg-predictive-strength/` — static MNQ report and separate public Nasdaq replication status.
 - `assets/` — local SVG project artwork, social preview, and self-hosted fonts with their OFL licenses.

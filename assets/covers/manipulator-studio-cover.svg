@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Manipulator Studio concept diagram</title><desc id="desc">A planar two-link arm and a dashed illustrative path around a circular obstacle. Not an application screenshot.</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#29323b" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="675" fill="#10151b"/><rect x="36" y="36" width="1128" height="603" rx="12" fill="#151d25" stroke="#34404b"/>
+<rect x="58" y="104" width="1084" height="512" fill="url(#grid)"/><path d="M130 560H1080M230 120V590" stroke="#5b6774" stroke-width="2"/>
+<g font-family="system-ui,sans-serif"><text x="65" y="76" fill="#e8edf2" font-size="24" font-weight="600">MANIPULATOR STUDIO</text><text x="1125" y="76" text-anchor="end" fill="#a6b3bf" font-size="17">PLANAR KINEMATICS</text><text x="65" y="150" fill="#a6b3bf" font-size="16">2R · JOINT SPACE · MOTION PLANNING</text></g>
+<path d="M230 560L435 306L640 218" fill="none" stroke="#465b6c" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 560L435 306L640 218" fill="none" stroke="#e1a75d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="560" r="23" fill="#10151b" stroke="#e1a75d" stroke-width="5"/><circle cx="435" cy="306" r="20" fill="#10151b" stroke="#e1a75d" stroke-width="5"/><circle cx="640" cy="218" r="13" fill="#e1a75d"/>
+<circle cx="777" cy="345" r="86" fill="#673b3d" fill-opacity=".55" stroke="#e98b83" stroke-width="3"/>
+<path d="M640 218C725 130 866 161 910 265S939 435 997 442" fill="none" stroke="#81c7cb" stroke-width="4" stroke-dasharray="13 10"/>
+<circle cx="997" cy="442" r="19" fill="none" stroke="#81c7cb" stroke-width="3"/><path d="M970 442H1024M997 415V469" stroke="#81c7cb" stroke-width="2"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#c0cbd5"><text x="254" y="589">BASE</text><text x="452" y="289">JOINT 2</text><text x="655" y="210">TOOL</text><text x="777" y="350" text-anchor="middle" fill="#f2b4af">OBSTACLE</text><text x="997" y="485" text-anchor="middle">TARGET</text><text x="1125" y="607" text-anchor="end" fill="#a6b3bf">ILLUSTRATIVE DIAGRAM</text></g></svg>
