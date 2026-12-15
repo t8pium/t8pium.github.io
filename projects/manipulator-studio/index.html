@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TOPIUM Manipulator Studio | t8pium</title>
-<meta name="description" content="Interactive 3R baseball pickup with a parallel gripper, full-pose inverse kinematics and collision checks for the moving payload." />
+<meta name="description" content="Compare 2R and 3R baseball pickup with a parallel gripper, inverse kinematics and collision checks for the moving payload." />
 <meta name="theme-color" content="#0b0d10" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="TOPIUM Manipulator Studio | t8pium" />
@@ -31,9 +31,9 @@
 <section class="page-hero">
 <div class="shell page-hero__grid">
 <div><a class="back-link" href="/#work">← Back to selected work</a>
-<p class="page-eyebrow">Project / Robotics software · v1.1.0</p>
+<p class="page-eyebrow">Project / Robotics software · v1.2.0</p>
 <h1>TOPIUM Manipulator Studio</h1>
-<p>Can a robot bring a baseball home without hitting anything? Drag the ball, then watch the arm reach, close its jaws and carry the ball back to its starting pose.</p>
+<p>Can both arms pick up the same baseball? Drag it behind the base and switch between two and three joints. The two-link arm approaches along its last link. The third joint lets you choose the angle of approach.</p>
 <div class="hero-actions">
   <a class="button button--primary" href="https://t8pium.github.io/topium-manipulator-studio/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
   <a class="text-link" href="https://github.com/t8pium/topium-manipulator-studio">Repository <span aria-hidden="true">↗</span></a>
@@ -49,7 +49,7 @@
   </figure>
   <div class="page-panel__body"><dl>
     <div><dt>Models</dt><dd>2R / 3R planar manipulators</dd></div>
-    <div><dt>Release</dt><dd>v1.1.0 · December 2026</dd></div>
+    <div><dt>Release</dt><dd>v1.2.0 · December 2026</dd></div>
     <div><dt>Runs in</dt><dd>Browser · GitHub Pages or offline</dd></div>
   </dl></div>
 </aside>
@@ -58,7 +58,7 @@
   <div class="page-section-grid">
     <h2>Picking up the ball</h2>
     <div>
-      <p>In <strong>Pick and place</strong>, set the baseball to X = −1.4 m and Y = 1.3 m. Wait for <strong>Path validated</strong> and press <strong>Play</strong>. At 3.1 seconds the ball is behind the base and the gripper is holding it still.</p>
+      <p>With the 3R arm in <strong>Pick and place</strong>, set the baseball to X = −1.4 m and Y = 1.3 m. Wait for <strong>Path validated</strong> and press <strong>Play</strong>. At 3.1 seconds the ball is behind the base and the gripper is holding it still.</p>
       <figure>
         <a href="/assets/manipulator-studio/behind.png" aria-label="Open the negative-X grasp at full size"><img alt="The arm reaches left of its base. The inspector shows the baseball between closed parallel jaws." src="/assets/manipulator-studio/behind.png" width="1440" height="900" loading="lazy" decoding="async" /></a>
         <figcaption class="cover-caption">The 73.2 mm gap matches the diameter of the ball. The wrist stops while the fingers close.</figcaption>
@@ -74,14 +74,14 @@
         <a href="/assets/manipulator-studio/carry.png" aria-label="Open the loaded return at full size"><img alt="The default 3R arm holds the baseball during the cyan return leg. The gripper close-up shows both fingers touching the ball." src="/assets/manipulator-studio/carry.png" width="1440" height="900" loading="lazy" decoding="async" /></a>
         <figcaption class="cover-caption">Default pickup at 4.0 s. The ball stays fixed in the gripper frame as the wrist turns.</figcaption>
       </figure>
-      <p>With the original settings the arm returns to 69°, −86° and −43° and releases at approximately (1.605, 0.148) m. Play again to grasp in place, drag the ball for another pickup or select <strong>Reset</strong> to restore the demonstration.</p>
+      <p>With the original 3R settings the arm returns to 69°, −86° and −43° and releases at approximately (1.605, 0.148) m. Play again to grasp in place, drag the ball for another pickup or select <strong>Reset</strong> to restore the demonstration.</p>
     </div>
   </div>
   <div class="page-section-grid">
     <h2>Why plan a path?</h2>
     <div>
       <p>A robot arm can start and finish in clear positions and still hit an obstacle halfway through the move. In the <strong>Obstacle avoidance</strong> example, a circle blocks the direct sweep between two valid poses.</p>
-      <p>Choose that scenario in the demo and select <strong>Plan path</strong>. With seed 47, the two search trees meet after 105 iterations. Smoothing leaves four waypoints. Press <strong>Play</strong> to see the tool follow the dashed line, then switch to <strong>Collision geometry</strong> to inspect the thickness used for contact checks.</p>
+      <p>Choose that scenario in the demo and select <strong>Plan path</strong>. The default 2R search takes 246 iterations. Smoothing leaves nine waypoints. Press <strong>Play</strong> to see the tool follow the dashed line, then switch to <strong>Collision geometry</strong> to inspect the thickness used for contact checks.</p>
       <figure>
         <a href="/assets/manipulator-studio/planning.png" aria-label="Open the obstacle avoidance screenshot at full size"><img alt="A two-link arm follows a curved path to the left of a circular obstacle. A rectangular obstacle sits above the base." src="/assets/manipulator-studio/planning.png" width="1440" height="900" loading="lazy" decoding="async" /></a>
         <figcaption class="cover-caption">The dashed line traces the tool. The planner checks each moving link along the entire route.</figcaption>
@@ -119,7 +119,7 @@
   <div class="page-section-grid">
     <h2>Validation</h2>
     <div>
-      <p>The <a href="https://github.com/t8pium/topium-manipulator-studio/actions/runs/49165215390">v1.1 test run</a> passed 90 engine and component tests and 14 Chromium tests. Two browser tests drag the ball behind the base and measure jaw separation, clearance and attachment through playback at desktop and phone widths.</p>
+      <p>The <a href="https://github.com/t8pium/topium-manipulator-studio/actions/runs/49218580845">v1.2.0 test run</a> passed 135 engine and component tests and 22 Chromium tests. Desktop and mobile tests drag the ball behind the base and measure jaw separation, clearance and attachment through playback with both arms.</p>
       <p>The offline check ran without network access and exported 361 samples from a six-second trajectory at 60 Hz, including both endpoints. See the <a href="https://github.com/t8pium/topium-manipulator-studio/blob/main/docs/VALIDATION.md">validation report</a> and <a href="https://github.com/t8pium/topium-manipulator-studio/blob/main/docs/ENGINEERING_MATH.md">engineering derivations</a>.</p>
     </div>
   </div>

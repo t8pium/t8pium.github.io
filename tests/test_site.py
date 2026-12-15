@@ -25,7 +25,7 @@ class SiteTests(unittest.TestCase):
         self.assertIsNone(resolve_local(source,standalone))
         case=(ROOT/'projects/manipulator-studio/index.html').read_text(encoding='utf-8')
         self.assertIn('href="'+standalone+'" download="TOPIUM-Manipulator-Studio.html"',case)
-        self.assertIn('v1.1.0',case)
+        self.assertIn('v1.2.0',case)
         self.assertIn('73.2 mm',case)
         self.assertEqual(resolve_local(source,origin+'/projects/manipulator-studio/')[0],
                          ROOT/'projects/manipulator-studio/index.html')
@@ -68,14 +68,28 @@ class SiteTests(unittest.TestCase):
         for value in ['+3.03','+0.58','+0.003']:self.assertIn(value,homepage)
     def test_homepage_carousel_is_consistent(self):
         homepage=(ROOT/'index.html').read_text()
-        self.assertEqual(homepage.count('class="work-card"'),6)
-        self.assertEqual(homepage.count('class="work-card__media"'),6)
-        self.assertEqual(homepage.count('class="work-card__summary"'),6)
-        self.assertEqual(homepage.count('class="work-card__facts"'),6)
-        self.assertEqual(homepage.count('class="work-card__stack"'),6)
-        self.assertEqual(homepage.count('class="work-card__actions"'),6)
+        self.assertEqual(homepage.count('class="work-card"'),7)
+        self.assertEqual(homepage.count('class="work-card__media"'),7)
+        self.assertEqual(homepage.count('class="work-card__summary"'),7)
+        self.assertEqual(homepage.count('class="work-card__facts"'),7)
+        self.assertEqual(homepage.count('class="work-card__stack"'),7)
+        self.assertEqual(homepage.count('class="work-card__actions"'),7)
         self.assertIn('aria-roledescription="carousel"',homepage)
-        self.assertEqual(homepage.count('aria-roledescription="slide"'),6)
+        self.assertEqual(homepage.count('aria-roledescription="slide"'),7)
+    def test_current_project_evidence(self):
+        home=(ROOT/'index.html').read_text()
+        case=(ROOT/'projects/manipulator-studio/index.html').read_text()
+        for page in (home,case):
+            self.assertIn('v1.2.0',page)
+            self.assertIn('135',page)
+            self.assertIn('22',page)
+        self.assertIn('49218580845',case)
+        usb=(ROOT/'projects/usb-intro/index.html').read_text()
+        self.assertIn('v0.2.0-beta.1',usb)
+        self.assertIn('Physical testing pending',usb)
+        self.assertIn('/projects/usb-intro/',home)
+        self.assertIn('/projects/usb-intro/',(ROOT/'sitemap.xml').read_text())
+
     def test_deep_links_preserved(self):
         ids=Page((ROOT/'index.html').read_text()).ids
         for anchor in ['home','work','quant','about','academics','writing','social']: self.assertIn(anchor,ids)

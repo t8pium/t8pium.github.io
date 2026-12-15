@@ -24,7 +24,7 @@ node --check script.js
 python scripts/build_site.py
 ```
 
-The build validates all pages and exports production assets to `_site/`. GitHub Pages continues to serve the root of `main`; the export is available for checking or use with another static host. The GitHub Actions workflow runs the same validation and build for pushes and pull requests.
+The build validates all pages and exports production assets to `_site/`. For deployment, select **Settings → Pages → GitHub Actions** once. The workflow validates pushes and pull requests. Only a push to `main` can deploy `_site/`. Verify the published sitemap, the 16 reference CSVs and the simulator links. Requests for `/scripts/build_site.py` and `/README.md` should return 404. Research source remains available through the GitHub links. To roll back, revert the affected commit through a reviewed PR and let the workflow deploy the previous export.
 
 ## Editing guide
 
@@ -34,7 +34,7 @@ The build validates all pages and exports production assets to `_site/`. GitHub 
 - `research.css` — study tables, experiment links, commands and evidence summaries.
 - `report.css` — the long-form standalone research report.
 - `script.js` — progressive enhancements for mobile navigation, section indication, and the selected-work rail. Core content and horizontal scrolling remain usable without JavaScript.
-- `projects/` — five software/hardware case studies plus the FVG study and ten methodology/experiment pages.
+- `projects/` — six software/hardware case studies plus the FVG study and ten methodology/experiment pages.
 - `writing/` — six **working outlines**, explicitly identified as such.
 - `fvg-predictive-strength/` — static MNQ report and separate public Nasdaq replication status.
 - `assets/` — local SVG project artwork, social preview, and self-hosted fonts with their OFL licenses.

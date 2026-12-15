@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TOPIUM USB Intro | t8pium</title>
+<meta name="description" content="A Windows beta that matches one registered USB drive and plays a local welcome animation." />
+<meta name="theme-color" content="#0b0d10" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="TOPIUM USB Intro | t8pium" />
+<meta property="og:description" content="A Windows beta that matches one registered USB drive and plays a local welcome animation." />
+<meta property="og:url" content="https://t8pium.github.io/projects/usb-intro/" />
+<meta property="og:image" content="https://t8pium.github.io/assets/social-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://t8pium.github.io/projects/usb-intro/" />
+<link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css?v=24" />
+<script defer src="/script.js?v=19"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+<nav aria-label="Primary navigation" class="nav shell">
+<a aria-label="t8pium — home" class="brand" href="/"><img alt="" decoding="async" width="32" height="32" src="/assets/logo-mark.svg" /><span>t8pium<span class="brand-period">.</span></span></a>
+<button aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
+<ul class="nav-menu" id="navMenu"><li><a aria-current="location" href="/#work">Work</a></li><li><a href="/#about">About</a></li><li><a href="/#writing">Notes</a></li><li><a href="/#social">Contact</a></li></ul>
+</nav>
+</header>
+<main class="project-page" id="main" tabindex="-1">
+<section class="page-hero">
+<div class="shell page-hero__grid">
+<div><a class="back-link" href="/#work">← Back to selected work</a>
+<p class="page-eyebrow">Project / Windows utility · v0.2.0-beta.1</p>
+<h1>TOPIUM USB Intro</h1>
+<p>How can a drive trigger a welcome animation without leaving a custom app running all day? This beta uses a Windows device event to launch a short-lived Python application.</p>
+<div class="hero-actions">
+<a class="button button--primary" href="https://github.com/t8pium/topium-usb-intro">Source and setup ↗</a>
+<a class="text-link" href="https://github.com/t8pium/topium-usb-intro/releases/tag/v0.2.0-beta.1">Beta release notes ↗</a>
+</div></div>
+<aside class="page-panel"><figure><img src="/assets/covers/usb-intro.svg" width="1200" height="675" style="width:100%;height:auto" alt="A USB stick connected to a laptop with a play symbol." />
+<figcaption class="cover-caption">Concept illustration · Physical testing pending</figcaption></figure></aside>
+</div></section>
+<section class="page-content shell"><div class="page-section-grid">
+<h2>Recognising the drive</h2><div><p>Drive letters can change. The app compares the device identifier and volume serial with the registered pair, waits for the volume to mount and checks again before opening Explorer. The GIF comes from the local profile.</p>
+<p>Enabling the trigger requires consent and an administrator prompt. A visible task runs with the signed-in user’s normal privileges. Disabling the intro removes the task and leaves Windows Plug and Play auditing enabled.</p></div></div></section>
+<section class="page-content shell"><div class="page-section-grid"><h2>What the tests cover</h2><div>
+<p>Automated tests cover identity matching, event handling, task configuration and GIF playback. The published executable is unsigned. I still need to verify actual insertions, duplicate events, port changes, restart and disabling on a Windows machine.</p>
+<p class="page-eyebrow">Python / PySide6 / Windows Task Scheduler</p>
+</div></div></section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><p>t8pium<span class="brand-period">.</span></p><nav aria-label="Footer" class="footer-links"><a href="https://github.com/t8pium/t8pium.github.io">Site source</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/">Back to portfolio ↑</a></nav></div></footer>
+</body></html>

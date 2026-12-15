@@ -137,7 +137,14 @@
 
   const update = () => {
     const index = nearestIndex();
-    status.textContent = `${index + 1} / ${slides.length}`;
+    const visible = slides.filter((slide) => {
+      const box = slide.getBoundingClientRect();
+      const rail = viewport.getBoundingClientRect();
+      return Math.min(box.right, rail.right) - Math.max(box.left, rail.left) >= box.width / 2;
+    });
+    const first = visible.length ? slides.indexOf(visible[0]) + 1 : index + 1;
+    const last = visible.length ? slides.indexOf(visible[visible.length - 1]) + 1 : first;
+    status.textContent = `${first === last ? first : first + "–" + last} / ${slides.length}`;
     prev.disabled = viewport.scrollLeft <= 2;
     next.disabled = viewport.scrollLeft >= maxScroll() - 2;
   };

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="USB Intro illustration">
+  <rect width="1200" height="675" fill="#12161b"/>
+  <g fill="none" stroke="#485561" stroke-width="6">
+    <rect x="390" y="119" width="633" height="418" rx="24"/>
+    <path d="M350 538H1063L1030 560H383Z" fill="#33404a"/>
+    <rect x="416" y="145" width="581" height="362" rx="8" fill="#19242b"/>
+    <rect x="293" y="395" width="96" height="74" rx="5" fill="#a8b6be"/>
+    <rect x="103" y="368" width="208" height="128" rx="27" fill="#26333c"/>
+    <circle cx="152" cy="432" r="13" fill="#f5bf64" stroke="none"/>
+    <path d="M340 413v13m0 12v13M216 432h55m-17-17 17 17-17 17" stroke="#080e15"/>
+  </g>
+  <g fill="none" stroke="#64d1c5" stroke-width="6">
+    <circle cx="708" cy="301" r="114" opacity=".2"/>
+    <circle cx="708" cy="301" r="82" opacity=".5"/>
+    <path d="M684 258v86l71-43Z" fill="#64d1c5"/>
+    <path d="M520 457H896" opacity=".2"/><path d="M520 457H712"/>
+  </g>
+</svg>
