@@ -9,11 +9,11 @@
     />
     <title>Contact | t8pium</title>
     <link href="/assets/logo-mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/style.css?v=13" rel="stylesheet" />
-    <link href="/contact/contact.css?v=1" rel="stylesheet" />
-    <script defer src="/script.js?v=16"></script>
+    <link href="/style.css?v=30" rel="stylesheet" />
+    <link href="/contact/contact.css?v=30" rel="stylesheet" />
+    <script defer src="/script.js?v=30"></script>
     <link href="https://t8pium.github.io/contact/" rel="canonical" />
-    <meta content="#0b0d10" name="theme-color" />
+    <meta content="#fafaf7" name="theme-color" />
     <meta content="website" property="og:type" />
     <meta content="t8pium" property="og:site_name" />
     <meta content="Contact | t8pium" property="og:title" />
@@ -29,7 +29,7 @@
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta
-      content="t8pium — I build tools. I test ideas. Python, robotics and market research."
+      content="TOPIUM — Robotics, software and market research."
       property="og:image:alt"
     />
     <meta content="summary_large_image" name="twitter:card" />
@@ -46,39 +46,23 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="siteHeader">
-      <nav aria-label="Primary navigation" class="nav shell">
-        <a aria-label="t8pium — home" class="brand" href="/"
-          ><img
-            alt=""
-            decoding="async"
-            height="32"
-            src="/assets/logo-mark.svg"
-            width="32"
-          /><span>t8pium<span class="brand-period">.</span></span></a
-        >
-        <button
-          aria-controls="navMenu"
-          aria-expanded="false"
-          class="nav-toggle"
-          hidden
-          id="navToggle"
-          type="button"
-        >
-          Menu <span aria-hidden="true">+</span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#writing">Notes</a></li>
-          <li><a aria-current="page" href="/contact/">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+    <nav aria-label="Primary navigation" class="nav shell">
+      <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
+      <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#quant">Research</a></li>
+        <li><a href="/#about">Profile</a></li>
+        <li><a href="/#writing">Notes</a></li>
+        <li><a href="/#social" aria-current="location">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
     <main class="contact-page" id="main" tabindex="-1">
       <section class="shell contact-page__layout" aria-labelledby="contact-title">
         <div class="contact-page__intro">
-          <a class="back-link" href="/">← Back to portfolio</a>
+          <a class="back-link" href="/">Back to portfolio</a>
           <p class="eyebrow">Contact / Direct message</p>
           <h1 id="contact-title">Send me an email.</h1>
           <p class="contact-page__lede">
@@ -104,6 +88,8 @@
             <input
               autocomplete="off"
               class="contact-honeypot"
+              aria-label="Leave this field blank"
+              hidden
               name="_honey"
               tabindex="-1"
               type="text"
@@ -172,10 +158,10 @@
 
             <div class="contact-form__footer">
               <button class="button button--primary" id="contactSubmit" type="submit">
-                Send message <span aria-hidden="true">→</span>
+                Send message
               </button>
               <p class="contact-status">
-                Secure delivery is handled by FormSubmit.
+                FormSubmit handles delivery.
               </p>
             </div>
           </form>
@@ -188,18 +174,13 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="shell footer-inner">
-        <p>
-          t8pium<span class="brand-period">.</span>
-          <span class="footer-location">Dubai, UAE</span>
-        </p>
-        <nav aria-label="Footer" class="footer-links">
-          <a href="https://github.com/t8pium/t8pium.github.io">Site source</a
-          ><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a
-          ><a href="/">Back to portfolio ↑</a>
-        </nav>
-      </div>
-    </footer>
+    <footer class="footer"><div class="shell footer-inner">
+    <p>TOPIUM · Dubai, UAE</p>
+    <nav aria-label="Footer" class="footer-links">
+      <a href="https://github.com/t8pium/t8pium.github.io">Site source</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="/#home">Portfolio</a>
+    </nav>
+  </div></footer>
   </body>
 </html>

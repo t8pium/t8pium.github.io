@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+import re
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from check_site import ROOT, Page, audit, resolve_local
 
@@ -66,16 +67,44 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(f"{values['touch_1380']:.3f}",'0.003')
         homepage=(ROOT/'index.html').read_text()
         for value in ['+3.03','+0.58','+0.003']:self.assertIn(value,homepage)
-    def test_homepage_carousel_is_consistent(self):
-        homepage=(ROOT/'index.html').read_text()
-        self.assertEqual(homepage.count('class="work-card"'),7)
-        self.assertEqual(homepage.count('class="work-card__media"'),7)
-        self.assertEqual(homepage.count('class="work-card__summary"'),7)
-        self.assertEqual(homepage.count('class="work-card__facts"'),7)
-        self.assertEqual(homepage.count('class="work-card__stack"'),7)
-        self.assertEqual(homepage.count('class="work-card__actions"'),7)
-        self.assertIn('aria-roledescription="carousel"',homepage)
-        self.assertEqual(homepage.count('aria-roledescription="slide"'),7)
+        for name in ['index.html', 'projects/fvg-predictive-strength/index.html']:
+            text=(ROOT/name).read_text()
+            bars=re.findall(r'data-horizon="(\d+)".*?--size:([.\d]+)%.*?<strong>([+.\d]+)</strong>',text)
+            self.assertEqual([h for h,_,_ in bars],['5','15','30','60','240','1380'])
+            for horizon, width, label in bars:
+                difference=values['touch_'+horizon]
+                self.assertAlmostEqual(float(width), difference / 3.1 * 100, places=4)
+                self.assertEqual(label, f'{difference:+.3f}' if horizon=='1380' else f'{difference:+.2f}')
+
+    def test_project_index_and_notes(self):
+        home=(ROOT/'index.html').read_text()
+        entries=re.findall(r'<li data-fields="([a-z ]+)"><a href="([^"]+)"',home)
+        targets={'/projects/'+p.parent.name+'/' for p in (ROOT/'projects').glob('*/index.html')}
+        self.assertEqual({href for _,href in entries},targets)
+        self.assertEqual(len(entries),len(targets))
+        self.assertGreaterEqual(len(entries),7)
+        groups={g for fields,_ in entries for g in fields.split()}
+        self.assertEqual(groups|{'all'},set(re.findall(r'data-filter="([a-z]+)"',home)))
+        for note in (ROOT/'writing').glob('*/index.html'):
+            self.assertIn('/writing/'+note.parent.name+'/',home)
+        self.assertNotIn('aria-roledescription="carousel"',home)
+
+    def test_layout_stays_synchronised(self):
+        from sync_layout import layout, site_files
+        for path in site_files():
+            if path.suffix=='.html':
+                text=path.read_text()
+                self.assertEqual(text,layout(path,text),str(path))
+
+    def test_publication_boundaries(self):
+        case=ROOT/'projects'
+        self.assertIn('original source and calibration records are missing',(case/'robotic-hand/index.html').read_text())
+        self.assertIn('Physical Windows acceptance',(case/'automatic-keyboard-presser/index.html').read_text())
+        self.assertIn('replication unfinished',(case/'fvg-predictive-strength/index.html').read_text())
+        for path in [ROOT/'index.html',*case.glob('*/index.html')]:
+            self.assertNotIn('github.com/t8pium/automatic-keyboard-presser',path.read_text())
+            self.assertNotRegex(path.read_text(),r'href="[^"]+\.exe"')
+
     def test_current_project_evidence(self):
         home=(ROOT/'index.html').read_text()
         case=(ROOT/'projects/manipulator-studio/index.html').read_text()

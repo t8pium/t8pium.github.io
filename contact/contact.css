@@ -68,7 +68,7 @@
 
 .contact-card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   padding: clamp(1.4rem, 4vw, 2.2rem);
 }
 
@@ -93,12 +93,12 @@
 .contact-field input,
 .contact-field textarea {
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   padding: 0.85rem 0.95rem;
   outline: none;
@@ -115,7 +115,7 @@
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-  color: #747b84;
+  color: #565f57;
 }
 
 .contact-field input:hover,

@@ -4,7 +4,7 @@
   const toggle = document.getElementById("navToggle");
   const menu = document.getElementById("navMenu");
   if (!nav || !toggle || !menu) return;
-  const mobile = window.matchMedia("(max-width: 700px)");
+  const mobile = window.matchMedia("(max-width: 760px)");
   const links = [...menu.querySelectorAll("a")];
   const closeMenu = (restoreFocus = false) => {
     toggle.setAttribute("aria-expanded", "false");
@@ -89,6 +89,8 @@
       if (section.getBoundingClientRect().top <= cutoff)
         current = `#${section.id}`;
     }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
+      current = "#social";
     links.forEach((link) => {
       if (link.hash === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -106,146 +108,44 @@
   markCurrent();
 })();
 
-/* Selected work rail: progressive enhancement only; native horizontal scroll remains usable without JS. */
+// The drawing uses the Studio home pose. SVG rotations run clockwise.
 (() => {
-  const viewport = document.getElementById("workCarousel");
-  const prev = document.getElementById("workPrev");
-  const next = document.getElementById("workNext");
-  const status = document.getElementById("workStatus");
-  if (!viewport || !prev || !next || !status) return;
-
-  const slides = [...viewport.querySelectorAll(".work-card")];
-  if (!slides.length) return;
-
-  prev.hidden = false;
-  next.hidden = false;
-
-  const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-  const nearestIndex = () => {
-    const left = viewport.scrollLeft;
-    let best = 0;
-    let distance = Infinity;
-    slides.forEach((slide, index) => {
-      const delta = Math.abs(slide.offsetLeft - slides[0].offsetLeft - left);
-      if (delta < distance) {
-        distance = delta;
-        best = index;
-      }
-    });
-    return best;
-  };
-
-  const update = () => {
-    const index = nearestIndex();
-    const visible = slides.filter((slide) => {
-      const box = slide.getBoundingClientRect();
-      const rail = viewport.getBoundingClientRect();
-      return Math.min(box.right, rail.right) - Math.max(box.left, rail.left) >= box.width / 2;
-    });
-    const first = visible.length ? slides.indexOf(visible[0]) + 1 : index + 1;
-    const last = visible.length ? slides.indexOf(visible[visible.length - 1]) + 1 : first;
-    status.textContent = `${first === last ? first : first + "–" + last} / ${slides.length}`;
-    prev.disabled = viewport.scrollLeft <= 2;
-    next.disabled = viewport.scrollLeft >= maxScroll() - 2;
-  };
-
-  const go = (index) => {
-    const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
-    if (!target) return;
-    viewport.scrollTo({
-      left: target.offsetLeft - slides[0].offsetLeft,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
-  };
-
-  prev.addEventListener("click", () => go(nearestIndex() - 1));
-  next.addEventListener("click", () => go(nearestIndex() + 1));
-
-  viewport.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      go(nearestIndex() - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      go(nearestIndex() + 1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      go(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      go(slides.length - 1);
-    }
+  const elbow = document.getElementById("elbow");
+  if (!elbow) return;
+  const arm = document.getElementById("forearm");
+  const degrees = document.getElementById("degrees");
+  function draw() {
+    const joint2 = elbow.valueAsNumber;
+    arm.setAttribute("transform", "rotate(" + (-69 - joint2) + ")");
+    document.getElementById("wrist-label").setAttribute("transform", "rotate(" + (69 + joint2) + ")");
+    degrees.value = joint2.toString().replace("-", "−") + "°";
+    elbow.setAttribute("aria-valuetext", joint2 + " degrees");
+  }
+  elbow.addEventListener("input", draw);
+  document.getElementById("reset").addEventListener("click", () => {
+    elbow.value = elbow.defaultValue;
+    draw();
   });
+  draw();
+  elbow.closest(".sweep").hidden = false;
 
-  viewport.addEventListener(
-    "wheel",
-    (event) => {
-      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-      const atStart = viewport.scrollLeft <= 1;
-      const atEnd = viewport.scrollLeft >= maxScroll() - 1;
-      if ((event.deltaY < 0 && atStart) || (event.deltaY > 0 && atEnd)) return;
-      event.preventDefault();
-      viewport.scrollLeft += event.deltaY;
-    },
-    { passive: false },
-  );
-
-  let pointer = null;
-  let startX = 0;
-  let startScroll = 0;
-  let dragged = false;
-
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") return;
-
-    // Do not start drag-capture from interactive controls. Capturing the pointer
-    // from a link can prevent the browser's native navigation from firing.
-    if (
-      event.target instanceof Element &&
-      event.target.closest("a, button, input, textarea, select, summary, [role='button']")
-    )
-      return;
-
-    pointer = event.pointerId;
-    startX = event.clientX;
-    startScroll = viewport.scrollLeft;
-    dragged = false;
-    viewport.setPointerCapture(pointer);
-  });
-  viewport.addEventListener("pointermove", (event) => {
-    if (event.pointerId !== pointer) return;
-    const delta = event.clientX - startX;
-    if (Math.abs(delta) > 5) dragged = true;
-    viewport.scrollLeft = startScroll - delta;
-  });
-  const release = (event) => {
-    if (event.pointerId !== pointer) return;
-    try { viewport.releasePointerCapture(pointer); } catch {}
-    pointer = null;
-  };
-  viewport.addEventListener("pointerup", release);
-  viewport.addEventListener("pointercancel", release);
-  viewport.addEventListener(
-    "click",
-    (event) => {
-      if (!dragged) return;
-      event.preventDefault();
-      event.stopPropagation();
-      dragged = false;
-    },
-    true,
-  );
-
-  let queued = false;
-  const scheduleUpdate = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      update();
+  const filters = document.querySelector(".filters");
+  const buttons = filters.querySelectorAll("button");
+  const entries = [...document.querySelectorAll("[data-fields]")];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const field = button.dataset.filter;
+      for (const item of buttons)
+        item.setAttribute("aria-pressed", String(item === button));
+      for (const entry of entries)
+        entry.hidden = field !== "all" && !entry.dataset.fields.split(" ").includes(field);
+      const count = entries.filter(entry => !entry.hidden).length;
+      document.getElementById("matches").textContent =
+        count + (count === 1 ? " project" : " projects") + " shown.";
     });
-  };
-  viewport.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate, { passive: true });
-  update();
+  }
+  filters.hidden = false;
+  const printButton = document.getElementById("print");
+  printButton.addEventListener("click", () => window.print());
+  printButton.hidden = false;
 })();

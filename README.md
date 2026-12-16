@@ -1,4 +1,4 @@
-# t8pium — portfolio
+# TOPIUM — portfolio v2
 
 [Live site](https://t8pium.github.io/) · [Research platform](https://github.com/t8pium/fvg-predictive-strength)
 
@@ -33,12 +33,15 @@ The build validates all pages and exports production assets to `_site/`. For dep
 - `style.css` — shared tokens, navigation, home, project notes, legal pages, responsive rules.
 - `research.css` — study tables, experiment links, commands and evidence summaries.
 - `report.css` — the long-form standalone research report.
-- `script.js` — progressive enhancements for mobile navigation, section indication, and the selected-work rail. Core content and horizontal scrolling remain usable without JavaScript.
+- `script.js` — progressive enhancements for mobile navigation, section indication, and the planar diagram, project filters and one-page print profile. All entries and links are readable with JavaScript disabled.
 - `projects/` — six software/hardware case studies plus the FVG study and ten methodology/experiment pages.
 - `writing/` — six **working outlines**, explicitly identified as such.
 - `fvg-predictive-strength/` — static MNQ report and separate public Nasdaq replication status.
 - `assets/` — local SVG project artwork, social preview, and self-hosted fonts with their OFL licenses.
-- `scripts/`, `tests/` — static export and regression checks.
+- `scripts/`, `tests/` — static export and regression checks. Edit shared navigation in `scripts/sync_layout.py`, run it and commit the resulting static HTML. CI checks for drift.
+- Home uses three features and a complete index. Add a project directory, a row with matching filter fields, the sitemap URL and a case study with evidence and limitations. Check the count link. Update version-specific copy and evidence tests together.
+- The home diagram uses 246 SVG units per metre and Studio’s 69°, −86°, −43° home pose. Its elbow-only sweep rotates the last two links around J2, with fixed J1 and J3. Housings are illustrative. The simulator remains a separate deployment.
+- Both MNQ charts use frozen one-minute touch differences × 100. Tests compare every label and the width on a 3.1 percentage-point scale against the CSV.
 - `docs/PORTFOLIO_AUDIT.md` — audit decisions, validation, and limitations.
 
 Keep each page's title, description, canonical and social metadata accurate when editing it. Update `sitemap.xml` when adding a route. Check every viewport after changing shared CSS, especially research tables and long titles.
