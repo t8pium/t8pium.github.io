@@ -14,8 +14,8 @@
     <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
     <title>TOPIUM — Projects, experiments &amp; writings</title>
     <link href="/assets/logo-mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/style.css?v=31" rel="stylesheet" />
-    <script defer="" src="/script.js?v=31"></script>
+    <link href="/style.css?v=32" rel="stylesheet" />
+    <script defer="" src="/script.js?v=32"></script>
     <link href="https://t8pium.github.io/" rel="canonical" />
     <meta content="#fafaf7" name="theme-color" />
     <meta content="website" property="og:type" />
@@ -30,7 +30,7 @@
     />
     <meta content="https://t8pium.github.io/" property="og:url" />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png?v=31"
+      content="https://t8pium.github.io/assets/social-preview.png?v=32"
       property="og:image"
     />
     <meta content="1200" property="og:image:width" />
@@ -49,7 +49,7 @@
       name="twitter:description"
     />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png?v=31"
+      content="https://t8pium.github.io/assets/social-preview.png?v=32"
       name="twitter:image"
     />
   </head>
@@ -59,6 +59,12 @@
     <nav aria-label="Primary navigation" class="nav shell">
       <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
       <button hidden id="theme" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+      <button hidden id="backgroundToggle" type="button" aria-label="Pause background rotation" title="Pause background rotation">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+          <path class="play" d="M6 3v18l14-9z"/>
+        </svg>
+      </button>
       <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
       <ul class="nav-menu" id="navMenu">
         <li><a href="#work">Projects</a></li>
@@ -68,12 +74,13 @@
       </ul>
     </nav>
   </header>
+    <div id="watermark" aria-hidden="true"></div>
     <main id="main" tabindex="-1">
       <section id="home" class="hero shell" aria-labelledby="hero-title">
         <div class="intro">
           <p class="eyebrow ruled">Dubai, UAE</p>
           <h1 id="hero-title">I build things.<br>I test <em>ideas.</em></h1>
-          <p class="intro-text">I’m TOPIUM. I use code, experiments and writing to explore how things work and why people do what they do.</p>
+          <p class="intro-text">I use code, experiments and writing to explore how things work and why people do what they do.</p>
           <div class="hero-actions">
             <a class="button button--primary" href="#work"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Explore projects</a>
             <a class="text-link" href="#writing"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 21 16 8m-10 9v-5l8-8a4.25 4.25 0 0 1 6 6l-4 4h-5l2.5 2.5L12 18H6z"/></svg>Read writings</a>
@@ -87,9 +94,12 @@
       <section class="section shell" id="work" aria-labelledby="work-title">
         <div class="section-heading" id="archive">
           <h2 id="work-title">Projects</h2>
-          <a href="#archive" id="expand" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All 7 projects</span></a>
+          <a href="#archive" id="expand" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>View all 7 projects</span></a>
           <div id="browse" hidden>
-            <span id="range" role="status"></span>
+            <div class="position">
+              <span id="range" role="status" aria-atomic="true"></span>
+              <span class="track" aria-hidden="true"></span>
+            </div>
             <button aria-label="Previous project" aria-controls="workCarousel" type="button"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
             <button aria-label="Next project" aria-controls="workCarousel" type="button"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </div>
@@ -184,16 +194,17 @@
       <section class="section shell" id="about" aria-labelledby="about-title">
         <div class="section-heading">
           <h2 id="about-title">About me</h2>
-          <button type="button" class="button" id="print" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9V3h12v6m-12 9H3V9h18v9h-3M6 14h12v7H6z"/></svg>Print career profile</button>
         </div>
         <div class="profile">
-          <div>
-            <p class="bio">I study mechatronic engineering in Dubai. I like finding the gap between a prediction and what actually happens, whether I’m testing a model or watching a cardboard finger bend.</p>
-            <p class="bio">I’m also curious about machine learning and human behavior. Away from code, I’m drawn to philosophy, storytelling and poetry.</p>
-            <div class="skills">
-            <a href="/projects/manipulator-studio/#motion"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><span><strong>Code &amp; simulation</strong>TypeScript and motion planning · 135 unit and component tests, 22 browser tests</span><svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            <a href="/projects/fvg-predictive-strength/experiments/00-methodology/"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3v18h18M6 15l4-5 4 3 6-8M16 5h4v4"/></svg><span><strong>Research &amp; mathematics</strong>Python, matched controls and chronological holdouts</span><svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            <a href="/projects/robotic-hand/#mechanism"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg><span><strong>Robotics &amp; computer vision</strong>MediaPipe hand tracking, serial control and Arduino</span><svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <div class="personal">
+            <p class="lead">I’m a <em>mechatronic engineering</em> student in Dubai.</p>
+            <p class="bio">I like testing my intuition against something I can see. If I pull a string on a cardboard hand, which joint bends first? What changes if I move the string?</p>
+            <p class="bio">I’m curious about machine learning and human behavior. I also love philosophy, storytelling and poetry.</p>
+            <div class="connections">
+              <a class="button button--primary" href="#social">Get in touch ↓</a>
+              <a href="https://github.com/t8pium" aria-label="GitHub @t8pium" title="GitHub"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><g id="icon-GitHub"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.3-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.7.42.36.78 1.06.78 2.14v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></g></svg></a>
+              <a href="https://www.instagram.com/t8pium" aria-label="Instagram @t8pium" title="Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><g id="icon-Instagram"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5.7"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.35"/></g></svg></a>
+              <a href="https://www.tiktok.com/@t8pium" aria-label="TikTok @t8pium" title="TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><g id="icon-TikTok"><path d="M13 1h3.8A5.8 5.8 0 0 0 22.5 6.7v3.9a9.6 9.6 0 0 1-5.7-1.9v7.1A7.2 7.2 0 1 1 10.6 8.7v4a3.35 3.35 0 1 0 2.4 3.2z"/></g></svg></a>
             </div>
           </div>
           <div class="academic-record" id="academics">
@@ -294,30 +305,6 @@
               <p>How does a story make a choice feel inevitable without making it feel predictable?</p>
             </div>
           </article>
-          <article>
-            <img src="/assets/editorial/systems-thinking.svg" width="480" height="300" alt="" loading="lazy">
-            <div class="article-body">
-              <p class="category">Systems <span>Outline</span></p>
-              <h3><a href="/writing/systems-thinking/">Feedback loops and constraints<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-              <p>What forces are shaping the outcome before anyone notices the outcome exists?</p>
-            </div>
-          </article>
-          <article>
-            <img src="/assets/editorial/technical-notes.svg" width="480" height="300" alt="" loading="lazy">
-            <div class="article-body">
-              <p class="category">Explanations <span>Outline</span></p>
-              <h3><a href="/writing/technical-notes/">Dense ideas reduced cleanly<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-              <p>How do you explain something hard without lying about how complicated it is?</p>
-            </div>
-          </article>
-          <article>
-            <img src="/assets/editorial/build-logs.svg" width="480" height="300" alt="" loading="lazy">
-            <div class="article-body">
-              <p class="category">Build logs <span>Outline</span></p>
-              <h3><a href="/writing/build-logs/">What broke, what changed<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-              <p>What actually happened between the idea and the working version?</p>
-            </div>
-          </article>
         </div>
       </section>
       <section class="section shell split" id="social" aria-labelledby="social-title">
@@ -327,9 +314,9 @@
           <a class="contact-email" href="/contact/">topium.dev@gmail.com</a>
         </div>
         <div class="notes">
-          <a href="https://github.com/t8pium">GitHub <span>@t8pium</span></a>
-          <a href="https://www.instagram.com/t8pium">Instagram <span>@t8pium</span></a>
-          <a href="https://x.com/t0pium">X <span>@t0pium</span></a>
+          <a href="https://github.com/t8pium"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-GitHub"/></svg>GitHub <span>@t8pium</span></a>
+          <a href="https://www.instagram.com/t8pium"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-Instagram"/></svg>Instagram <span>@t8pium</span></a>
+          <a href="https://www.tiktok.com/@t8pium"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-TikTok"/></svg>TikTok <span>@t8pium</span></a>
         </div>
       </section>
     </main>

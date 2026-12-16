@@ -131,14 +131,25 @@
 
 })();
 
+// The decorative mark is static until its pause control is available.
+(() => {
+  const mark = document.getElementById("watermark");
+  const button = document.getElementById("backgroundToggle");
+  if (!mark || !button) return;
+  button.hidden = false;
+  mark.classList.add("rotating");
+  button.addEventListener("click", () => {
+    const paused = mark.classList.toggle("paused");
+    button.classList.toggle("paused", paused);
+    button.title = paused ? "Resume background rotation" : "Pause background rotation";
+    button.setAttribute("aria-label", button.title);
+  });
+})();
+
 // One collection serves both the sliding view and the complete, filterable grid.
 (() => {
   const list = document.getElementById("workCarousel");
   if (!list) return;
-  const printButton = document.getElementById("print");
-  printButton.addEventListener("click", () => window.print());
-  printButton.hidden = false;
-
   const cards = [...list.children];
   const browse = document.getElementById("browse");
   const [previous, next] = browse.querySelectorAll("button");
@@ -173,8 +184,12 @@
     const first = index() + 1;
     const count = Math.max(1, Math.round(list.clientWidth / step()));
     const last = Math.min(cards.length, first + count - 1);
-    const label = (count === 1 ? first : first + "–" + last) + " / " + cards.length;
-    if (range.textContent !== label) range.textContent = label;
+    const label = (count === 1 ? first : first + "–" + last) + " of " + cards.length;
+    if (range.textContent !== label) {
+      range.textContent = label;
+      browse.style.setProperty("--start", 100 * (first - 1) / cards.length + "%");
+      browse.style.setProperty("--width", 100 * (last - first + 1) / cards.length + "%");
+    }
     previous.setAttribute("aria-disabled", String(first === 1));
     next.setAttribute("aria-disabled", String(last === cards.length));
   }
@@ -191,7 +206,7 @@
     filters.hidden = !grid;
     browse.hidden = grid;
     expand.href = grid ? "#work" : "#archive";
-    expand.querySelector("span").textContent = grid ? "Gallery" : "All " + cards.length + " projects";
+    expand.querySelector("span").textContent = grid ? "Back to gallery" : "View all " + cards.length + " projects";
     expand.hidden = false;
     list.classList.toggle("rail", !grid);
     if (grid) list.removeAttribute("tabindex");

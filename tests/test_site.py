@@ -8,6 +8,7 @@ import unittest
 import re
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from check_site import ROOT, Page, audit, resolve_local
+from check_export import LISTED_WRITINGS, unlisted
 
 class SiteTests(unittest.TestCase):
     def test_all_routes_and_assets(self):
@@ -86,7 +87,7 @@ class SiteTests(unittest.TestCase):
         groups={g for fields,_ in entries for g in fields.split()}
         self.assertEqual(groups|{'all'},set(re.findall(r'data-filter="([a-z]+)"',home)))
         for note in (ROOT/'writing').glob('*/index.html'):
-            self.assertIn('/writing/'+note.parent.name+'/',home)
+            self.assertEqual('/writing/'+note.parent.name+'/' in home,note.parent.name in LISTED_WRITINGS)
         self.assertNotIn('aria-roledescription="carousel"',home)
 
     def test_preference_loads_before_paint(self):
@@ -96,6 +97,8 @@ class SiteTests(unittest.TestCase):
             text=path.read_text()
             self.assertLess(text.index('/assets/theme.js'),text.index('rel="stylesheet"'))
             self.assertEqual(Page(text).ids.count('theme'),1)
+            for name in ('backgroundToggle','watermark'):
+                self.assertEqual(Page(text).ids.count(name), int(path == ROOT/'index.html'))
         script=(ROOT/'assets/theme.js').read_text()
         self.assertIn('prefers-color-scheme',script)
         self.assertEqual(script.count('localStorage.setItem'),1)
@@ -110,11 +113,34 @@ class SiteTests(unittest.TestCase):
         for card in cards:
             self.assertRegex(card,r'<img |<figure class="result"')
             self.assertIn('class="chips"',card)
-        self.assertEqual(home.count('<article>'),6)
-        self.assertEqual(home.count('<span>Outline</span>'),6)
+        self.assertEqual(home.count('<article>'),3)
+        self.assertEqual(home.count('<span>Outline</span>'),3)
         for note in (ROOT/'writing').glob('*/index.html'):
-            for text in [home,note.read_text()]:
-                self.assertIn('/assets/editorial/'+note.parent.name+'.svg',text)
+            image='assets/editorial/'+note.parent.name+'.svg'
+            self.assertIn('/'+image,note.read_text())
+            self.assertEqual('/'+image in home,note.parent.name in LISTED_WRITINGS)
+            self.assertEqual(unlisted(Path(image)),unlisted(note.relative_to(ROOT)))
+
+    def test_public_writings(self):
+        self.assertEqual(LISTED_WRITINGS,{'character-psychology','decision-making','story-structure'})
+        for slug in ['systems-thinking','technical-notes','build-logs']:
+            archived=Path('writing')/slug/'index.html'
+            self.assertTrue((ROOT/archived).is_file())
+            self.assertTrue(unlisted(archived))
+            for path in [ROOT/'sitemap.xml',ROOT/'index.html',*(ROOT/'writing'/name/'index.html' for name in LISTED_WRITINGS)]:
+                self.assertNotIn('/writing/'+slug+'/',path.read_text())
+
+    def test_personal_profile_and_motion(self):
+        home=(ROOT/'index.html').read_text()
+        profile=home.split('id="about"')[1].split('</section>')[0]
+        for url in ('github.com/t8pium','www.instagram.com/t8pium','www.tiktok.com/@t8pium'):
+            self.assertIn('href="https://'+url+'"',profile)
+        self.assertNotIn('/projects/',profile)
+        for text in ['id="print"','https://x.com/','https://twitter.com/','<video']:
+            self.assertNotIn(text,home)
+        self.assertIn('id="watermark" aria-hidden="true"',home)
+        self.assertIn('Pause background rotation',home)
+        self.assertIn('prefers-reduced-motion: no-preference',(ROOT/'style.css').read_text())
 
     def test_visible_results(self):
         profile=(ROOT/'index.html').read_text().split('id="academics"')[1].split('</section>')[0]
@@ -146,8 +172,7 @@ class SiteTests(unittest.TestCase):
         case=(ROOT/'projects/manipulator-studio/index.html').read_text()
         for page in (home,case):
             self.assertIn('v1.2.0',page)
-            self.assertIn('135',page)
-            self.assertIn('22',page)
+        self.assertIn('135 engine and component tests and 22 Chromium tests',case)
         self.assertIn('49218580845',case)
         usb=(ROOT/'projects/usb-intro/index.html').read_text()
         self.assertIn('v0.2.0-beta.1',usb)
