@@ -115,7 +115,7 @@
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-  color: #565f57;
+  color: var(--dim);
 }
 
 .contact-field input:hover,

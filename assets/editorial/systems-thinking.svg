@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="#143e38">
+  <defs>
+    <pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85"/></pattern>
+    <pattern id="line" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path stroke="#143e38" d="M1 0V4"/></pattern>
+  </defs>
+  <rect width="480" height="300" fill="#a4cfbf"/>
+  <path d="M0 18H480M0 282H480M18 0V300M462 0V300" stroke="#143e38" opacity=".35" stroke-dasharray="2 4"/>
+  <path d="M34 44V24M24 34H44M436 266H456M446 256V276" stroke="#143e38" opacity=".7"/>
+  <circle cx="240" cy="150" r="124" fill="#fff5db"/><circle cx="240" cy="150" r="97" fill="url(#dot)"/>
+  <g fill="none" stroke="#143e38" stroke-width="2"><ellipse transform="rotate(0 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(12 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(24 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(36 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(48 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(60 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(72 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(84 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(96 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(108 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(120 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(132 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(144 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(156 240 150)" cx="240" cy="150" rx="145" ry="49"/><ellipse transform="rotate(168 240 150)" cx="240" cy="150" rx="145" ry="49"/></g>
+  <circle cx="240" cy="150" r="31" fill="#fc6e36"/><circle cx="385" cy="149" r="13" fill="#fc6e36"/><circle cx="106" cy="205" r="12"/>
+</svg>

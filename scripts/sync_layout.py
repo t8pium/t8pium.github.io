@@ -5,11 +5,8 @@ from check_site import site_files, ROOT
 def layout(path, text):
     home = path == ROOT / 'index.html'
     prefix = '' if home else '/'
-    links = [('work', 'Work'), ('quant', 'Research'), ('about', 'Profile'),
-             ('writing', 'Notes'), ('social', 'Contact')]
+    links = [('work', 'Projects'), ('about', 'About'), ('writing', 'Writings'), ('social', 'Contact')]
     current = {'projects': 'work', 'writing': 'writing', 'contact': 'social'}.get(path.relative_to(ROOT).parts[0])
-    if 'fvg-predictive-strength' in path.parts:
-        current = 'quant'
     items = []
     for anchor, title in links:
         marker = ' aria-current="location"' if current == anchor else ''
@@ -18,6 +15,7 @@ def layout(path, text):
     header = f"""<header class="site-header" id="siteHeader">
     <nav aria-label="Primary navigation" class="nav shell">
       <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
+      <button hidden id="theme" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
       <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
       <ul class="nav-menu" id="navMenu">
 {menu}
@@ -32,6 +30,9 @@ def layout(path, text):
       <a href="{prefix}#home">{'Back to top' if home else 'Portfolio'}</a>
     </nav>
   </div></footer>"""
+    # Load the preference before the first stylesheet or visible content.
+    if '/assets/theme.js' not in text:
+        text = text.replace('<meta charset="utf-8" />', '<meta charset="utf-8" />\n    <script src="/assets/theme.js?v=31"></script>')
     text = re.sub(r'<header class="site-header".*?</header>', header, text, flags=re.S)
     return re.sub(r'<footer class="footer".*?</footer>', footer, text, flags=re.S)
 

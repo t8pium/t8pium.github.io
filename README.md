@@ -2,7 +2,7 @@
 
 [Live site](https://t8pium.github.io/) · [Research platform](https://github.com/t8pium/fvg-predictive-strength)
 
-A personal site for Python tools, robotics prototypes, market research, and working notes. Plain HTML, CSS, and small vanilla-JavaScript enhancements. There are **no runtime package dependencies, remote font requests, or analytics**. The contact page submits messages through FormSubmit with a native POST flow and a local confirmation page.
+A personal site for Python tools, robotics prototypes, market research, and personal writing. Plain HTML, CSS, and small vanilla-JavaScript enhancements. There are **no runtime package dependencies, remote font requests, or analytics**. The contact page submits messages through FormSubmit with a native POST flow and a local confirmation page.
 
 ## Run locally
 
@@ -28,19 +28,20 @@ The build validates all pages and exports production assets to `_site/`. For dep
 
 ## Editing guide
 
-- `index.html` — home, selected projects, academics, notes, contact entry point.
+- `index.html` — home, selected projects, academics, writings, contact entry point.
 - `contact/` — on-site email composer, contact-specific styles, native FormSubmit POST handling, and a local confirmation page.
 - `style.css` — shared tokens, navigation, home, project notes, legal pages, responsive rules.
 - `research.css` — study tables, experiment links, commands and evidence summaries.
 - `report.css` — the long-form standalone research report.
-- `script.js` — progressive enhancements for mobile navigation, section indication, and the planar diagram, project filters and one-page print profile. All entries and links are readable with JavaScript disabled.
+- `script.js` — progressive enhancements for mobile navigation, section indication, the Studio diagram, horizontal gallery, project filters and a one-page print profile. All entries and links are readable with JavaScript disabled.
 - `projects/` — six software/hardware case studies plus the FVG study and ten methodology/experiment pages.
 - `writing/` — six **working outlines**, explicitly identified as such.
 - `fvg-predictive-strength/` — static MNQ report and separate public Nasdaq replication status.
-- `assets/` — local SVG project artwork, social preview, and self-hosted fonts with their OFL licenses.
+- `assets/` — local project artwork, a generated editorial collage in two WebP sizes, six geometric writing covers, a social preview and self-hosted Manrope, IBM Plex Mono and Newsreader with their OFL licenses. The collage is illustrative. The Studio screenshot, prototype photos and plotted results provide project evidence.
+- `assets/theme.js` — before first paint, read the local `topium.theme` preference or follow the device setting. Only a manual selection writes that key. Keep the loader before the first stylesheet.
 - `scripts/`, `tests/` — static export and regression checks. Edit shared navigation in `scripts/sync_layout.py`, run it and commit the resulting static HTML. CI checks for drift.
-- Home uses three features and a complete index. Add a project directory, a row with matching filter fields, the sitemap URL and a case study with evidence and limitations. Check the count link. Update version-specific copy and evidence tests together.
-- The home diagram uses 246 SVG units per metre and Studio’s 69°, −86°, −43° home pose. Its elbow-only sweep rotates the last two links around J2, with fixed J1 and J3. Housings are illustrative. The simulator remains a separate deployment.
+- The first three cards lead the desktop gallery. The same list becomes a complete grid at `#archive` or when JavaScript is disabled. Add a project directory, a card with matching filter fields, the sitemap URL and a case study with evidence and limitations. Check the count link. Update version-specific copy and evidence tests together.
+- The diagram in the Studio case study uses 246 SVG units per metre and Studio’s 69°, −86°, −43° home pose. Its elbow-only sweep rotates the last two links around J2, with fixed J1 and J3. Housings are illustrative. The simulator remains a separate deployment.
 - Both MNQ charts use frozen one-minute touch differences × 100. Tests compare every label and the width on a 3.1 percentage-point scale against the CSV.
 - `docs/PORTFOLIO_AUDIT.md` — audit decisions, validation, and limitations.
 

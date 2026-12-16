@@ -78,7 +78,7 @@ class SiteTests(unittest.TestCase):
 
     def test_project_index_and_notes(self):
         home=(ROOT/'index.html').read_text()
-        entries=re.findall(r'<li data-fields="([a-z ]+)"><a href="([^"]+)"',home)
+        entries=re.findall(r'<li data-fields="([a-z ]+)"[^>]*>.*?<h3><a href="([^"]+)"',home,re.S)
         targets={'/projects/'+p.parent.name+'/' for p in (ROOT/'projects').glob('*/index.html')}
         self.assertEqual({href for _,href in entries},targets)
         self.assertEqual(len(entries),len(targets))
@@ -88,6 +88,42 @@ class SiteTests(unittest.TestCase):
         for note in (ROOT/'writing').glob('*/index.html'):
             self.assertIn('/writing/'+note.parent.name+'/',home)
         self.assertNotIn('aria-roledescription="carousel"',home)
+
+    def test_preference_loads_before_paint(self):
+        from check_site import site_files
+        for path in site_files():
+            if path.suffix != '.html': continue
+            text=path.read_text()
+            self.assertLess(text.index('/assets/theme.js'),text.index('rel="stylesheet"'))
+            self.assertEqual(Page(text).ids.count('theme'),1)
+        script=(ROOT/'assets/theme.js').read_text()
+        self.assertIn('prefers-color-scheme',script)
+        self.assertEqual(script.count('localStorage.setItem'),1)
+        self.assertIn('topium.theme',(ROOT/'privacy/index.html').read_text())
+
+    def test_project_media_and_writing_covers(self):
+        home=(ROOT/'index.html').read_text()
+        self.assertNotIn('id="elbow"',home)
+        self.assertIn('id="elbow"',(ROOT/'projects/manipulator-studio/index.html').read_text())
+        cards=re.findall(r'<li data-fields=.*?</li>',home,re.S)
+        self.assertEqual(len(cards),7)
+        for card in cards:
+            self.assertRegex(card,r'<img |<figure class="result"')
+            self.assertIn('class="chips"',card)
+        self.assertEqual(home.count('<article>'),6)
+        self.assertEqual(home.count('<span>Outline</span>'),6)
+        for note in (ROOT/'writing').glob('*/index.html'):
+            for text in [home,note.read_text()]:
+                self.assertIn('/assets/editorial/'+note.parent.name+'.svg',text)
+
+    def test_visible_results(self):
+        profile=(ROOT/'index.html').read_text().split('id="academics"')[1].split('</section>')[0]
+        self.assertNotIn('<details',profile)
+        self.assertNotIn('hidden',profile)
+        for number in ('98.3','1390','8.0','680','710','8.0 / 9.0','7.5 / 7.0'):
+            self.assertIn(number,profile)
+        self.assertEqual(profile.count('5 / 5'),4)
+        self.assertEqual(profile.count('4 / 5'),1)
 
     def test_layout_stays_synchronised(self):
         from sync_layout import layout, site_files

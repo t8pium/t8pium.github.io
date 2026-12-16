@@ -77,7 +77,7 @@ def audit(root=ROOT):
             if tag == 'img':
                 if 'alt' not in attrs: fail('image missing alt')
                 if not attrs.get('width') or not attrs.get('height'): fail('image dimensions missing')
-            if tag == 'source' and attrs.get('srcset'):
+            if tag in ('source', 'img') and attrs.get('srcset'):
                 for candidate in attrs['srcset'].split(','):
                     src = candidate.strip().split()[0]
                     resolved = resolve_local(path, src, root)

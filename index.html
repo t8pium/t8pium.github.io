@@ -3,50 +3,53 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script src="/assets/theme.js?v=31"></script>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta
-      content="Explore TOPIUM’s mechatronics projects in Dubai, from a robot arm simulator and a tendon-driven hand to reproducible market research."
+      content="Explore TOPIUM’s independent projects and writings, from software, robotics and market experiments to questions about behavior, decisions and stories."
       name="description"
     />
+    <link rel="preload" as="image" media="(max-width: 760px)" fetchpriority="high" href="/assets/editorial/ideas-576.webp">
     <link rel="preload" as="font" href="/assets/fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
-    <title>TOPIUM — Robotics, software &amp; market research</title>
+    <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+    <title>TOPIUM — Projects, experiments &amp; writings</title>
     <link href="/assets/logo-mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/style.css?v=30" rel="stylesheet" />
-    <script defer="" src="/script.js?v=30"></script>
+    <link href="/style.css?v=31" rel="stylesheet" />
+    <script defer="" src="/script.js?v=31"></script>
     <link href="https://t8pium.github.io/" rel="canonical" />
     <meta content="#fafaf7" name="theme-color" />
     <meta content="website" property="og:type" />
     <meta content="t8pium" property="og:site_name" />
     <meta
-      content="TOPIUM — Robotics, software &amp; market research"
+      content="TOPIUM — Projects, experiments &amp; writings"
       property="og:title"
     />
     <meta
-      content="Explore TOPIUM’s mechatronics projects in Dubai, from a robot arm simulator and a tendon-driven hand to reproducible market research."
+      content="Explore TOPIUM’s independent projects and writings, from software, robotics and market experiments to questions about behavior, decisions and stories."
       property="og:description"
     />
     <meta content="https://t8pium.github.io/" property="og:url" />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png"
+      content="https://t8pium.github.io/assets/social-preview.png?v=31"
       property="og:image"
     />
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta
-      content="TOPIUM — Robotics, software and market research."
+      content="TOPIUM — I build things. I test ideas."
       property="og:image:alt"
     />
     <meta content="summary_large_image" name="twitter:card" />
     <meta
-      content="TOPIUM — Robotics, software &amp; market research"
+      content="TOPIUM — Projects, experiments &amp; writings"
       name="twitter:title"
     />
     <meta
-      content="Explore TOPIUM’s mechatronics projects in Dubai, from a robot arm simulator and a tendon-driven hand to reproducible market research."
+      content="Explore TOPIUM’s independent projects and writings, from software, robotics and market experiments to questions about behavior, decisions and stories."
       name="twitter:description"
     />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png"
+      content="https://t8pium.github.io/assets/social-preview.png?v=31"
       name="twitter:image"
     />
   </head>
@@ -55,12 +58,12 @@
     <header class="site-header" id="siteHeader">
     <nav aria-label="Primary navigation" class="nav shell">
       <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
+      <button hidden id="theme" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
       <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
       <ul class="nav-menu" id="navMenu">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#quant">Research</a></li>
-        <li><a href="#about">Profile</a></li>
-        <li><a href="#writing">Notes</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#writing">Writings</a></li>
         <li><a href="#social">Contact</a></li>
       </ul>
     </nav>
@@ -68,212 +71,134 @@
     <main id="main" tabindex="-1">
       <section id="home" class="hero shell" aria-labelledby="hero-title">
         <div class="intro">
-          <p class="eyebrow ruled">Mechatronics student <span>/</span> Dubai, UAE</p>
-          <h1 id="hero-title">I build robots<br>and the tools<br>to test them<span>.</span></h1>
-          <p class="intro-text">I’m TOPIUM. I work on robot motion, computer vision and Python experiments that test how markets behave.</p>
+          <p class="eyebrow ruled">Dubai, UAE</p>
+          <h1 id="hero-title">I build things.<br>I test <em>ideas.</em></h1>
+          <p class="intro-text">I’m TOPIUM. I use code, experiments and writing to explore how things work and why people do what they do.</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#work">Explore projects</a>
-            <a class="text-link" href="https://github.com/t8pium"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.48 21.43c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.29 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.11-1.42 3.03-1.13 3.03-1.13.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.15-5.03 5.43.39.34.74 1.01.74 2.04v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+            <a class="button button--primary" href="#work"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Explore projects</a>
+            <a class="text-link" href="#writing"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 21 16 8m-10 9v-5l8-8a4.25 4.25 0 0 1 6 6l-4 4h-5l2.5 2.5L12 18H6z"/></svg>Read writings</a>
           </div>
         </div>
-        <figure class="drawing" aria-labelledby="arm-caption">
-          <svg class="arm" viewBox="0 0 620 440" role="img" aria-labelledby="arm-title arm-desc" xmlns="http://www.w3.org/2000/svg">
-            <title id="arm-title">Manipulator Studio, planar three-joint arm</title>
-            <desc id="arm-desc">Side view of a three-link mechanism. Link lengths are 1.05, 0.95 and 0.50 metres. The elbow rotates both outer links. Joint housings are illustrative.</desc>
-            <defs>
-              <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d3d7d3" stroke-width="1"/></pattern>
-              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#222826" stroke-width="1.6"/></pattern>
-              <linearGradient id="alloy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".64" stop-color="#e4e6e1"/><stop offset="1" stop-color="#b8beba"/></linearGradient>
-              <radialGradient id="fade"><stop offset=".53" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
-              <mask id="edge"><ellipse cx="310" cy="220" rx="390" ry="292" fill="url(#fade)"/></mask>
-              <g id="screw" stroke="#181b1a" fill="#f7f7f2" stroke-width="1.35">
-                <circle r="3.2"/><path d="M-1.6 1.6 1.6-1.6"/>
-              </g>
-              <g id="axis" stroke="#191e1e" stroke-width="1.6">
-                <circle cy="4" r="35" fill="#161b1b"/>
-                <circle r="35" fill="url(#alloy)"/><circle r="31" fill="none" stroke-width=".9"/>
-                <circle r="24" fill="#353b39"/><circle r="20" fill="#ff5b23"/>
-                <circle r="12" fill="none" stroke-width="1"/><circle r="8" fill="#fff"/><path d="M-5 0H5M0-5V5" fill="none"/>
-                <use href="#screw" y="28"/><use href="#screw" y="-28"/><use href="#screw" x="28"/><use href="#screw" x="-28"/>
-                <use href="#screw" x="20" y="20"/><use href="#screw" x="-20" y="20"/><use href="#screw" x="-20" y="-20"/><use href="#screw" x="20" y="-20"/>
-              </g>
-              <g id="rim" fill="none" stroke="#8a928f" stroke-width="1">
-                <circle r="50" stroke-dasharray="2 5.85"/><path d="M0-60V-42M0 42V60M-60 0H-42M42 0H60"/>
-              </g>
-              <g id="cross" stroke="#8f9692" stroke-width="1.1"><path d="M-6 0H6M0-6V6"/></g>
-            </defs>
-            <rect width="620" height="440" fill="url(#grid)" mask="url(#edge)"/>
-            <use href="#cross" x="24" y="48"/><use href="#cross" x="576" y="48"/><use href="#cross" x="24" y="384"/><use href="#cross" x="576" y="384"/>
-            <g fill="none" stroke="#a5aca9" stroke-width="1">
-              <path d="M119 390V25M39 337H578M119 337 290 174" stroke-dasharray="5 5"/>
-              <path d="M71 83A258.3 258.3 0 0 1 367 265" stroke-dasharray="4 5"/>
-              <path d="M211.568 95.854H598" stroke-dasharray="5 5"/>
-              <path d="M200 337A81 81 0 0 0 148 261" stroke="#c44215" stroke-width="1.5"/>
-              <path d="M441.59 338.51A334.35 334.35 0 0 0 535.23 179.75" stroke="#d55221" stroke-dasharray="4 5" stroke-width="1.4"/>
-            </g>
-            <g class="dims" fill="#383e3c" font-size="15">
-              <text x="204" y="294">69°</text>
-              <path d="M177 93 145 53H80" stroke="#515b57" fill="none"/><text x="79" y="45">J2</text>
-              <path d="M84 336 55 317H18" stroke="#515b57" fill="none"/><text x="17" y="298">J1</text>
-            </g>
-            <g stroke="#161c1b" stroke-width="2" stroke-linejoin="round">
-              <path fill="url(#alloy)" d="M53 390V377L70 372 79 338Q119 265 159 338L168 372 185 377V390Z"/>
-              <path d="M53 378H185M62 384H177" stroke-width="1.3"/>
-              <path d="M61 377V369H73V377M165 377V369H177V377" fill="#393f3c"/>
-              <path d="M30 390H208" stroke-width="2.5"/>
-              <path d="M30 391H208V401H30Z" fill="url(#hatch)" stroke="none"/>
-              <use href="#rim" x="119" y="337"/>
-              <g transform="translate(119 337) rotate(-69)">
-                <path fill="#242b29" d="M0-27 258.3-23V28L0 35Z"/>
-                <path fill="url(#alloy)" d="M0-30 258.3-23V23L0 30Z"/>
-                <path d="M28 26 237 20M28-26 237-20" fill="none" stroke-width="1"/>
-                <rect x="49" y="-14" width="160" height="28" rx="14" fill="#222928"/>
-                <rect x="54" y="-9" width="150" height="18" rx="9" fill="#bfc7c4"/>
-                <path d="M68 0H188" stroke="#222928" stroke-width="7" stroke-linecap="round"/>
-                <path d="M68-1H188" stroke="#ff6729" stroke-width="3" stroke-linecap="round"/>
-                <use href="#screw" x="43" y="-17"/><use href="#screw" x="43" y="17"/>
-                <use href="#screw" x="216" y="-13"/><use href="#screw" x="216" y="13"/>
-                <g fill="none" stroke="#59615e" stroke-width="1.15"><path d="M0-43V-63M258.3-40V-63M0-55H89M169-55H258.3M-5-50 5-60M253.3-50 263.3-60"/></g>
-                <text class="dims" x="129" y="-50" text-anchor="middle" font-size="16" stroke="none">1.05 m</text>
-              </g>
-              <use href="#axis" transform="translate(119 337) scale(1.12)"/>
-              <use href="#rim" x="211.57" y="95.86"/>
-              <g transform="translate(211.57 95.86)">
-                <g id="forearm" transform="rotate(17)">
-                  <path fill="#29302e" d="M0-22 233.7-18V26L0 31Z"/>
-                  <path fill="url(#alloy)" d="M0-25 233.7-20V20L0 25Z"/>
-                  <path d="M33 20 214 16M33-20 214-16" fill="none" stroke-width="1"/>
-                  <rect x="45" y="-12" width="150" height="24" rx="12" fill="#242a29"/>
-                  <rect x="49" y="-8" width="142" height="16" rx="8" fill="#dfe3de"/>
-                  <path d="M61 0H179" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M61-1H179" stroke="#ff6729" stroke-width="2.6" stroke-linecap="round"/>
-                  <g fill="none" stroke="#59615e" stroke-width="1.15"><path d="M0-40V-68M233.7-33V-68M0-58H78M156-58H233.7M-5-53 5-63M228.7-53 238.7-63"/></g>
-                  <text class="dims" x="117" y="-53" text-anchor="middle" font-size="16" stroke="none">0.95 m</text>
-                  <g transform="translate(233.7 0)">
-                    <use href="#rim" transform="scale(.83)"/>
-                    <g transform="rotate(43)">
-                      <path fill="url(#alloy)" d="M0-18H67L86-12H123V12H86L67 18H0Z"/>
-                      <path fill="#2c3231" d="M27-7H73V7H27Z"/><path d="M30 0H70" stroke="#fa6026" stroke-width="4"/>
-                      <path d="M80-14V14M86-12V12M104-12V12" stroke-width="1.3"/>
-                      <path d="M109-17H126V17H109Z" fill="#262a29"/>
-                      <rect x="121" y="-27" width="11" height="54" rx="2" fill="url(#alloy)"/>
-                      <path d="M129-22H150L167-13V-9H157L147-13H129ZM129 22H150L167 13V9H157L147 13H129Z" fill="#272d2c"/>
-                      <path d="M156-9H167M156 9H167" stroke="#ff6224" stroke-width="3"/>
-                      <use href="#screw" x="127" y="-17"/><use href="#screw" x="127" y="17"/>
-                      <circle cx="123" r="4" fill="#ff6224" stroke="none"/>
-                      <g fill="none" stroke="#59615e" stroke-width="1.15"><path d="M0-34V-59M123-32V-59M0-50H23M99-50H123M-5-45 5-55M118-45 128-55"/></g>
-                      <text class="dims" x="61" y="-45" text-anchor="middle" font-size="16" stroke="none">0.50 m</text>
-                    </g>
-                    <use href="#axis" transform="scale(.82)"/>
-                  <g id="wrist-label" transform="rotate(-17)">
-                    <path d="M19-23 51-55H95" fill="none" stroke-width="1" stroke="#515b57"/>
-                    <text class="dims" x="73" y="-63" font-size="15" stroke="none">J3</text>
-                  </g>
-                  </g>
-                </g>
-                <use href="#axis"/>
-              </g>
-            </g>
-          </svg>
-          <figcaption id="arm-caption">
-            <a href="/projects/manipulator-studio/">3R planar arm</a>
-            <div class="sweep" hidden>
-              <label for="elbow">Elbow</label>
-              <input type="range" min="-101" max="-69" value="-86" id="elbow" aria-valuetext="−86 degrees">
-              <output for="elbow" id="degrees">−86°</output>
-              <button id="reset" type="button" aria-label="Reset elbow to minus 86 degrees" title="Reset elbow"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 1 7"/></svg></button>
-            </div>
-          </figcaption>
-        </figure>
+        <picture class="collage">
+          <source media="(max-width: 760px)" srcset="/assets/editorial/ideas-576.webp">
+          <img width="1024" height="788" fetchpriority="high" src="/assets/editorial/ideas-1024.webp" alt="A paper crane flies over mountains and a galaxy inside a marble head, beside a looping mathematical knot.">
+        </picture>
       </section>
-
       <section class="section shell" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <h2 id="work-title">Selected work</h2>
-          <a href="#archive">All seven projects</a>
+        <div class="section-heading" id="archive">
+          <h2 id="work-title">Projects</h2>
+          <a href="#archive" id="expand" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All 7 projects</span></a>
+          <div id="browse" hidden>
+            <span id="range" role="status"></span>
+            <button aria-label="Previous project" aria-controls="workCarousel" type="button"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button aria-label="Next project" aria-controls="workCarousel" type="button"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
         </div>
-        <article class="feature">
-          <a class="visual" href="/projects/manipulator-studio/" aria-label="Read the Manipulator Studio case study">
-            <picture><source media="(max-width: 760px)" srcset="/assets/manipulator-studio/studio-768.png"><img loading="lazy" src="/assets/manipulator-studio/studio.png" width="1440" height="900" alt="Simulator with a three-link arm, two planned tool paths and joint velocity plots."></picture>
-          </a>
-          <div>
-            <p class="eyebrow">Simulation · v1.2.0</p>
-            <h3><a href="/projects/manipulator-studio/">Manipulator Studio</a></h3>
-            <p>A robot arm can reach a baseball and still hit an obstacle on the way back. I built a browser simulator to compare how two and three joints change the path.</p>
-            <p class="evidence">135 unit and component tests · 22 browser tests</p>
-            <div class="actions"><a class="button button--primary" href="https://t8pium.github.io/topium-manipulator-studio/">Live Demo</a><a href="/projects/manipulator-studio/">Case study</a><a href="https://github.com/t8pium/topium-manipulator-studio">Source</a></div>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button type="button" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-filter="robotics">Robotics</button>
+            <button type="button" aria-pressed="false" data-filter="research">Research</button>
+            <button type="button" aria-pressed="false" data-filter="software">Software</button>
           </div>
-        </article>
-        <article class="feature">
-          <a class="visual" href="/projects/robotic-hand/" aria-label="Read the TeleHand Robotics build record">
-            <img src="/assets/telehand/prototype-evidence.svg" width="960" height="520" loading="lazy" alt="Three build photos showing the cardboard fingers, Arduino wiring and assembled tendon mechanism.">
-          </a>
-          <div>
-            <p class="eyebrow">Physical prototype · Mark I</p>
-            <h3><a href="/projects/robotic-hand/">TeleHand Robotics</a></h3>
-            <p>I used a camera to track hand motion and five servos to pull string tendons. Friction and tendon tension shaped how closely the cardboard fingers followed the commands.</p>
-            <p class="evidence">Build photos and system diagrams · Mark II planned</p>
-            <div class="actions"><a class="button" href="/projects/robotic-hand/">Build record</a><a href="/projects/robotic-hand/#mechanism">How it works</a></div>
-          </div>
-        </article>
-        <article class="feature" id="quant">
-          <figure class="result"><figcaption>Difference in touch rates <span>FVG minus control · percentage points</span></figcaption>
+        <p role="status" id="matches" class="sr-only"></p>
+        <ul class="index" id="workCarousel" aria-label="Projects">
+          <li data-fields="robotics software">
+            <div class="media"><picture><source media="(max-width: 760px)" srcset="/assets/manipulator-studio/studio-768.png"><img loading="lazy" src="/assets/manipulator-studio/studio.png" width="1440" height="900" alt="Simulator with a three-link arm, two planned tool paths and joint velocity plots."></picture></div>
+            <div class="card-body">
+              <p class="category">Simulation <span>v1.2.0</span></p>
+              <h3><a href="/projects/manipulator-studio/">Manipulator Studio<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>Compare two robot arms as they plan a path around obstacles to pick up a ball.</p>
+              <div class="chips"><span>TypeScript</span><span>React</span><span>SVG</span></div>
+              <div class="routes"><span>View project →</span><a href="https://t8pium.github.io/topium-manipulator-studio/">Live Demo</a><a href="https://github.com/t8pium/topium-manipulator-studio">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="robotics">
+            <div class="media"><img src="/assets/telehand/prototype-evidence.svg" width="960" height="520" loading="lazy" alt="Three build photos showing the cardboard fingers, Arduino wiring and assembled tendon mechanism."></div>
+            <div class="card-body">
+              <p class="category">Robotics <span>Mark I</span></p>
+              <h3><a href="/projects/robotic-hand/">TeleHand Robotics<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>A camera tracks my hand. Five servos pull string tendons to copy the movement in cardboard.</p>
+              <div class="chips"><span>Arduino</span><span>MediaPipe</span><span>Python</span></div>
+              <div class="routes"><span>View project →</span><a href="/projects/robotic-hand/#mechanism">Mechanism</a></div>
+            </div>
+          </li>
+          <li data-fields="research" id="quant">
+            <div class="media"><figure class="result"><figcaption>Touch rate difference <span>FVG minus control · percentage points</span></figcaption>
             <div class="bar" data-horizon="5"><span>5 min</span><i aria-hidden="true" style="--size:97.6613%"></i><strong>+3.03</strong></div>
             <div class="bar" data-horizon="15"><span>15 min</span><i aria-hidden="true" style="--size:46.8871%"></i><strong>+1.45</strong></div>
             <div class="bar" data-horizon="30"><span>30 min</span><i aria-hidden="true" style="--size:30.8387%"></i><strong>+0.96</strong></div>
             <div class="bar" data-horizon="60"><span>60 min</span><i aria-hidden="true" style="--size:18.6129%"></i><strong>+0.58</strong></div>
             <div class="bar" data-horizon="240"><span>240 min</span><i aria-hidden="true" style="--size:8.0645%"></i><strong>+0.25</strong></div>
             <div class="bar" data-horizon="1380"><span>1,380 min</span><i aria-hidden="true" style="--size:0.0968%"></i><strong>+0.003</strong></div>
-            <a href="/reproducibility/fvg-predictive-strength/reference_results/deep1m_main_results.csv" download>Frozen results (CSV)</a></figure>
-          <div>
-            <p class="eyebrow">Quantitative research · MNQ futures</p>
-            <h3><a href="/projects/fvg-predictive-strength/">FVG Predictive Strength</a></h3>
-            <p>Does price revisit a fair value gap more often than a comparable ordinary zone? I compared 40,000 gaps with five controls each. The early difference shrinks to almost zero by the end of a trading day.</p>
-            <p class="evidence">Nine experiments · No standalone trading edge established</p>
-            <div class="actions"><a class="button" href="/projects/fvg-predictive-strength/">Read study</a><a href="/projects/fvg-predictive-strength/#reproduce">Reproduce</a><a href="https://github.com/t8pium/fvg-predictive-strength">Source</a></div>
-          </div>
-        </article>
-      </section>
-
-      <section class="section shell" id="archive" aria-labelledby="archive-title">
-        <div class="section-heading">
-          <h2 id="archive-title">Project index</h2>
-          <div class="filters" role="group" aria-label="Filter projects" hidden>
-            <button type="button" aria-pressed="true" data-filter="all">All</button>
-            <button type="button" aria-pressed="false" data-filter="robotics">Robotics</button>
-            <button type="button" aria-pressed="false" data-filter="research">Research</button>
-            <button type="button" aria-pressed="false" data-filter="software">Software</button>
-          </div>
-        </div>
-        <p role="status" id="matches" class="sr-only"></p>
-        <ul class="index" id="workCarousel">
-          <li data-fields="robotics software"><a href="/projects/manipulator-studio/"><strong>TOPIUM Manipulator Studio</strong><span>Robot kinematics and path planning</span><small>Live simulation</small></a></li>
-          <li data-fields="robotics"><a href="/projects/robotic-hand/"><strong>TeleHand Robotics</strong><span>Computer vision and servo control</span><small>Mark I prototype</small></a></li>
-          <li data-fields="research"><a href="/projects/fvg-predictive-strength/"><strong>FVG Predictive Strength</strong><span>Matched controls on futures data</span><small>Published MNQ study</small></a></li>
-          <li data-fields="software"><a href="/projects/topium-dice-market/"><strong>TOPIUM Dice Market</strong><span>Synthetic candlesticks and VWAP</span><small>Desktop prototype</small></a></li>
-          <li data-fields="software"><a href="/projects/automatic-keyboard-presser/"><strong>Automatic Keyboard Presser</strong><span>Keyboard and mouse automation</span><small>Private · testing pending</small></a></li>
-          <li data-fields="software"><a href="/projects/instagram-highlight-toolkit/"><strong>Instagram Highlight Toolkit</strong><span>Ordered media backup and restore</span><small>Personal tool</small></a></li>
-          <li data-fields="software"><a href="/projects/usb-intro/"><strong>TOPIUM USB Intro</strong><span>Event-driven device recognition</span><small>Windows beta</small></a></li>
+            </figure></div>
+            <div class="card-body">
+              <p class="category">Quantitative research <span>Published</span></p>
+              <h3><a href="/projects/fvg-predictive-strength/">FVG Predictive Strength<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>I compared 40,000 price gaps with matched controls. The early difference fades within a trading day.</p>
+              <div class="chips"><span>Python</span><span>MNQ</span><span>Statistics</span></div>
+              <div class="routes"><span>Read study →</span><a href="/reproducibility/fvg-predictive-strength/reference_results/deep1m_main_results.csv" download>CSV</a><a href="https://github.com/t8pium/fvg-predictive-strength">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/topium-dice-market-cover.svg" width="1200" height="720" loading="lazy" alt="Cover illustration for TOPIUM Dice Market."></div>
+            <div class="card-body">
+              <p class="category">Simulation <span>Prototype</span></p>
+              <h3><a href="/projects/topium-dice-market/">TOPIUM Dice Market<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>Coin flips set the direction. Dice set the size. Watch random moves turn into a price chart.</p>
+              <div class="chips"><span>Python</span><span>VWAP</span></div>
+              <div class="routes"><span>View project →</span><a href="https://github.com/t8pium/topium-dice-market">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/automatic-keyboard-presser-cover.svg" width="1200" height="675" loading="lazy" alt="Cover illustration for Automatic Keyboard Presser."></div>
+            <div class="card-body">
+              <p class="category">Automation <span>Private</span></p>
+              <h3><a href="/projects/automatic-keyboard-presser/">Automatic Keyboard Presser<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>A desktop tool for repeating keyboard and mouse inputs. Physical Windows testing is pending.</p>
+              <div class="chips"><span>Python</span><span>Windows</span></div>
+              <div class="routes"><span>View project →</span></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/instagram-toolkit-launcher-cover.svg" width="1200" height="675" loading="lazy" alt="Cover illustration for Instagram Highlight Toolkit."></div>
+            <div class="card-body">
+              <p class="category">Media <span>Personal tool</span></p>
+              <h3><a href="/projects/instagram-highlight-toolkit/">Instagram Highlight Toolkit<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>Back up highlights locally and prepare stories for restoration in their original order.</p>
+              <div class="chips"><span>Python</span><span>Windows</span></div>
+              <div class="routes"><span>View project →</span><a href="https://github.com/t8pium/instagram-highlight-personal-archiver">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/usb-intro.svg" width="1200" height="675" loading="lazy" alt="Cover illustration for TOPIUM USB Intro."></div>
+            <div class="card-body">
+              <p class="category">Automation <span>Windows beta</span></p>
+              <h3><a href="/projects/usb-intro/">TOPIUM USB Intro<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>A recognized USB drive triggers a short welcome animation. Physical testing is pending.</p>
+              <div class="chips"><span>Python</span><span>PySide6</span></div>
+              <div class="routes"><span>View project →</span><a href="https://github.com/t8pium/topium-usb-intro">Source</a></div>
+            </div>
+          </li>
         </ul>
       </section>
-
-      <section class="section shell split" id="about" aria-labelledby="about-title">
-        <div>
-          <h2 id="about-title">Engineering profile</h2>
-          <p class="bio">I study mechatronic engineering in Dubai. I like problems where I can compare what a model predicts with what actually happens.</p>
-          <p class="bio">In simulation, a finger stops exactly where I tell it to. On the hand I built, a loose string could change the whole grasp. That’s what keeps me working on both.</p>
-          <button type="button" class="button" id="print" hidden>Print career profile</button>
+      <section class="section shell" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <h2 id="about-title">About me</h2>
+          <button type="button" class="button" id="print" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9V3h12v6m-12 9H3V9h18v9h-3M6 14h12v7H6z"/></svg>Print career profile</button>
         </div>
-        <div>
-          <div class="skills">
-            <h3>Skills in practice</h3>
-            <a href="/projects/manipulator-studio/#motion"><strong>Motion planning</strong>Inverse kinematics and RRT-Connect in TypeScript</a>
-            <a href="/projects/robotic-hand/#mechanism"><strong>Hardware integration</strong>MediaPipe hand tracking, serial control and Arduino</a>
-            <a href="/projects/fvg-predictive-strength/experiments/00-methodology/"><strong>Research design</strong>Python, matched controls and chronological holdouts</a>
+        <div class="profile">
+          <div>
+            <p class="bio">I study mechatronic engineering in Dubai. I like finding the gap between a prediction and what actually happens, whether I’m testing a model or watching a cardboard finger bend.</p>
+            <p class="bio">I’m also curious about machine learning and human behavior. Away from code, I’m drawn to philosophy, storytelling and poetry.</p>
+            <div class="skills">
+            <a href="/projects/manipulator-studio/#motion"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><span><strong>Code &amp; simulation</strong>TypeScript and motion planning · 135 unit and component tests, 22 browser tests</span><svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="/projects/fvg-predictive-strength/experiments/00-methodology/"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3v18h18M6 15l4-5 4 3 6-8M16 5h4v4"/></svg><span><strong>Research &amp; mathematics</strong>Python, matched controls and chronological holdouts</span><svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="/projects/robotic-hand/#mechanism"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg><span><strong>Robotics &amp; computer vision</strong>MediaPipe hand tracking, serial control and Arduino</span><svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
           </div>
           <div class="academic-record" id="academics">
           <div>
-            <h3>Academic record</h3>
+            <h3>School &amp; exams</h3>
             <p>American curriculum · High school</p>
           </div>
           <dl class="academic-summary">
@@ -290,8 +215,7 @@
               <dd>8.0<span> / 9</span></dd>
             </div>
           </dl>
-          <details class="academic-details">
-            <summary>Subject scores &amp; test breakdown</summary>
+
             <div class="academic-breakdown">
               <div>
                 <h4>Advanced Placement</h4>
@@ -340,26 +264,66 @@
                 </dl>
               </div>
             </div>
-          </details>
-        </div>
+          </div>
         </div>
       </section>
-      <section class="section shell split" id="writing" aria-labelledby="writing-title">
-        <div>
-          <h2 id="writing-title">Working notes</h2>
-          <p class="bio">Six outlines for future essays on engineering, decisions and storytelling.</p>
+      <section class="section shell" id="writing" aria-labelledby="writing-title">
+        <div class="section-heading"><h2 id="writing-title">Writings</h2></div>
+        <div class="shelf">
+          <article>
+            <img src="/assets/editorial/character-psychology.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Psychology <span>Outline</span></p>
+              <h3><a href="/writing/character-psychology/">Behavior under pressure<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>What does a person protect when the image they have of themselves starts costing them something?</p>
+            </div>
+          </article>
+          <article>
+            <img src="/assets/editorial/decision-making.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Decisions <span>Outline</span></p>
+              <h3><a href="/writing/decision-making/">Tradeoffs and incentives<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>What choice makes sense once every option has a cost?</p>
+            </div>
+          </article>
+          <article>
+            <img src="/assets/editorial/story-structure.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Storytelling <span>Outline</span></p>
+              <h3><a href="/writing/story-structure/">Conflict into consequence<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>How does a story make a choice feel inevitable without making it feel predictable?</p>
+            </div>
+          </article>
+          <article>
+            <img src="/assets/editorial/systems-thinking.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Systems <span>Outline</span></p>
+              <h3><a href="/writing/systems-thinking/">Feedback loops and constraints<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>What forces are shaping the outcome before anyone notices the outcome exists?</p>
+            </div>
+          </article>
+          <article>
+            <img src="/assets/editorial/technical-notes.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Explanations <span>Outline</span></p>
+              <h3><a href="/writing/technical-notes/">Dense ideas reduced cleanly<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>How do you explain something hard without lying about how complicated it is?</p>
+            </div>
+          </article>
+          <article>
+            <img src="/assets/editorial/build-logs.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Build logs <span>Outline</span></p>
+              <h3><a href="/writing/build-logs/">What broke, what changed<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>What actually happened between the idea and the working version?</p>
+            </div>
+          </article>
         </div>
-        <div class="notes"><a href="/writing/build-logs/">What broke, what changed</a>
-          <a href="/writing/technical-notes/">Dense ideas reduced cleanly</a>
-          <a href="/writing/systems-thinking/">Feedback loops and constraints</a>
-          <a href="/writing/character-psychology/">Behavior under pressure</a>
-          <a href="/writing/decision-making/">Tradeoffs and incentives</a>
-          <a href="/writing/story-structure/">Conflict into consequence</a></div>
       </section>
       <section class="section shell split" id="social" aria-labelledby="social-title">
         <div>
           <h2 id="social-title">Get in touch</h2>
-          <p class="bio">For internships, collaborations or a question about a build, send me a message.</p>
+          <p class="bio">For internships, collaborations or a question about something you read here, send me a message.</p>
           <a class="contact-email" href="/contact/">topium.dev@gmail.com</a>
         </div>
         <div class="notes">
