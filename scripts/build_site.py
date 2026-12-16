@@ -7,6 +7,9 @@ from check_site import ROOT, audit, site_files
 
 PUBLISH_SUFFIXES={'.html','.css','.js','.svg','.png','.webp','.ico','.woff2','.csv'}
 
+BACKGROUND_FILES = {'assets/topium-loop.webm', 'assets/topium-loop.mp4'}
+
+
 def build():
     errors,count=audit()
     if errors: raise SystemExit('\n'.join(errors))
@@ -25,7 +28,10 @@ def build():
             continue
         if relative.parts[0] == 'reproducibility' and relative.as_posix() not in reference_csvs:
             continue
-        if path.suffix not in PUBLISH_SUFFIXES and path.name not in {'robots.txt','sitemap.xml','.nojekyll'} and not path.name.endswith('-OFL.txt'): continue
+        if (path.suffix not in PUBLISH_SUFFIXES and relative.as_posix() not in BACKGROUND_FILES
+                and path.name not in {'robots.txt','sitemap.xml','.nojekyll'}
+                and not path.name.endswith('-OFL.txt')):
+            continue
         target=output/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
     errors,count=audit(output)
     if errors: raise SystemExit('\n'.join(errors))

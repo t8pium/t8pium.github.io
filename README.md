@@ -33,11 +33,12 @@ The build validates all pages and exports production assets to `_site/`. For dep
 - `style.css` — shared tokens, navigation, home, project notes, legal pages, responsive rules.
 - `research.css` — study tables, experiment links, commands and evidence summaries.
 - `report.css` — the long-form standalone research report.
-- `script.js` — progressive enhancements for mobile navigation, section indication, the Studio diagram, horizontal gallery, project filters and a pause control for the fixed CSS logo rotation. All entries and links are readable with JavaScript disabled.
+- `script.js` — progressive enhancements for mobile navigation, section indication, the Studio diagram, horizontal gallery and project filters. All entries and links are readable with JavaScript disabled.
 - `projects/` — six software/hardware case studies plus the FVG study and ten methodology/experiment pages.
 - `writing/` — three listed working outlines. Three additional outlines and their illustrations remain in source only. To list another, update LISTED_WRITINGS in scripts/check_export.py, the home shelf, related links, sitemap and tests.
 - `fvg-predictive-strength/` — static MNQ report and separate public Nasdaq replication status.
 - `assets/` — local project artwork, a generated editorial collage in two WebP sizes, six geometric writing covers, a social preview and self-hosted Manrope, IBM Plex Mono and Newsreader with their OFL licenses. The collage is illustrative. The Studio screenshot, prototype photos and plotted results provide project evidence.
+- `assets/topium-loop.webm` and its MP4 counterpart are the only video files included in the export. The home page plays the muted clip inline on a continuous loop.
 - `assets/theme.js` — before first paint, read the local `topium.theme` preference or follow the device setting. Only a manual selection writes that key. Keep the loader before the first stylesheet.
 - `scripts/`, `tests/` — static export and regression checks. Edit shared navigation in `scripts/sync_layout.py`, run it and commit the resulting static HTML. CI checks for drift.
 - The first three cards lead the desktop gallery. The same list becomes a complete grid at `#archive` or when JavaScript is disabled. Add a project directory, a card with matching filter fields, the sitemap URL and a case study with evidence and limitations. Check the count link. Update version-specific copy and evidence tests together.

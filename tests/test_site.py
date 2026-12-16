@@ -97,8 +97,8 @@ class SiteTests(unittest.TestCase):
             text=path.read_text()
             self.assertLess(text.index('/assets/theme.js'),text.index('rel="stylesheet"'))
             self.assertEqual(Page(text).ids.count('theme'),1)
-            for name in ('backgroundToggle','watermark'):
-                self.assertEqual(Page(text).ids.count(name), int(path == ROOT/'index.html'))
+            self.assertEqual(Page(text).ids.count('backgroundLoop'), int(path == ROOT/'index.html'))
+            self.assertNotIn('backgroundToggle',text)
         script=(ROOT/'assets/theme.js').read_text()
         self.assertIn('prefers-color-scheme',script)
         self.assertEqual(script.count('localStorage.setItem'),1)
@@ -136,16 +136,18 @@ class SiteTests(unittest.TestCase):
         for url in ('github.com/t8pium','www.instagram.com/t8pium','www.tiktok.com/@t8pium'):
             self.assertIn('href="https://'+url+'"',profile)
         self.assertNotIn('/projects/',profile)
-        for text in ['id="print"','https://x.com/','https://twitter.com/','<video']:
+        for text in ['id="print"','https://x.com/','https://twitter.com/','backgroundToggle','watermark']:
             self.assertNotIn(text,home)
-        self.assertIn('id="watermark" aria-hidden="true"',home)
-        self.assertIn('Pause background rotation',home)
+        video, = [attrs for tag,attrs in Page(home).tags if tag == 'video']
+        for attr in ('autoplay','muted','loop','playsinline'):
+            self.assertIn(attr,video)
+        self.assertNotIn('controls',video)
+        for ext in ('webm','mp4'):
+            filename='assets/topium-loop.'+ext
+            self.assertIn('/'+filename,home)
+            self.assertLess((ROOT/filename).stat().st_size,100000)
         css=(ROOT/'style.css').read_text()
-        self.assertIn('id="watermark" aria-hidden="true"><img src="/assets/logo-mark.svg"',home)
-        self.assertIn('animation: logo-spin 4s linear infinite',css)
-        self.assertIn('transform: rotate(360deg)',css)
-        self.assertIn('#watermark.paused img',css)
-        self.assertIn('#watermark.opted-in img',css)
+        self.assertNotIn('logo-spin',css)
         self.assertNotIn('topium-turn.gif',css)
 
     def test_visible_results(self):

@@ -610,41 +610,25 @@ button { background: none; border: 0; padding: 0; }
   transition: background-color .19s ease, color .16s ease, border-color .19s ease;
 }
 .nav-menu { margin-left: auto; }
-#theme, #backgroundToggle, #browse button, .connections a[title] {
+#theme, #browse button, .connections a[title] {
   display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px;
   border: 1px solid var(--line);
 }
 #theme { order: 1; margin-left: 1.25rem; }
-#theme:hover, #backgroundToggle:hover, .connections a[title]:hover, #browse button:not([aria-disabled=true]):hover { color: var(--bg); background: var(--text); }
+#theme:hover, .connections a[title]:hover, #browse button:not([aria-disabled=true]):hover { color: var(--bg); background: var(--text); }
 #theme .sun, [data-theme=dark] #theme .moon { display: none; }
 [data-theme=dark] #theme .sun { display: block; }
-#backgroundToggle { order: 2; }
-#backgroundToggle svg { pointer-events: none; }
-#backgroundToggle .play, #backgroundToggle.paused .pause { display: none; }
-#backgroundToggle.paused .play { display: block; }
 
-/* A single copy of the header mark, behind the page and outside its layout. */
-#watermark {
+/* White in the video blends into the page in either palette. */
+#backgroundLoop {
   position: fixed; top: 42%; left: 42%; transform: translate(-50%, -50%);
-  width: min(35vw, 30rem, 60vh); aspect-ratio: 1; pointer-events: none;
-  opacity: .16;
+  width: min(35vw, 30rem, 60vh); height: auto; aspect-ratio: 1;
+  pointer-events: none; opacity: .17; mix-blend-mode: multiply;
 }
-#watermark ~ main, #watermark ~ footer { position: relative; }
-#watermark img {
-  width: 100%; height: 100%; filter: var(--brand-tone);
-  animation: logo-spin 4s linear infinite;
-}
-@keyframes logo-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-#watermark.paused img { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  /* Override the site's motion reset only on an explicit press of Play. */
-  #watermark.opted-in img { animation: logo-spin 4s linear infinite !important; }
-}
+[data-theme=dark] #backgroundLoop { filter: invert(1); mix-blend-mode: screen; }
+#backgroundLoop ~ main, #backgroundLoop ~ footer { position: relative; }
 @media print {
-  #backgroundToggle, #watermark { display: none; }
+  #backgroundLoop { display: none; }
 }
 
 .drawing .arm { background: #fafaf7; border-radius: .6rem; }
@@ -761,8 +745,7 @@ button { background: none; border: 0; padding: 0; }
   /* Reserve the single-row mobile header while deferred controls initialize. */
   :root[data-theme] .nav:not(.nav-ready) .nav-menu { display: none; }
   #theme { order: 0; margin-left: auto; }
-  #backgroundToggle { order: 0; }
-  #watermark { left: 73%; top: 32%; width: min(72vw, 22rem); opacity: .14; }
+  #backgroundLoop { left: 73%; top: 32%; width: min(72vw, 22rem); opacity: .16; }
   .hero.shell { grid-template-columns: 1fr; padding-block: 2.25rem 1.85rem; gap: 1.5rem; }
   .intro h1 { font-size: clamp(2.5rem, 13vw, 4.6rem); margin-block: 1rem; }
   .intro-text { max-width: 50ch; }
