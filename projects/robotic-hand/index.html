@@ -2,17 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script src="/assets/theme.js?v=31"></script>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>TeleHand Robotics | t8pium</title>
     <link href="/assets/logo-mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/style.css?v=13" rel="stylesheet" />
-    <script defer src="/script.js?v=16"></script>
+    <link href="/style.css?v=32" rel="stylesheet" />
+    <script defer src="/script.js?v=32"></script>
     <meta
       content="TeleHand Robotics is a computer-vision-driven robotic hand project that maps natural hand movement into real-time tendon-driven robotic actuation."
       name="description"
     />
     <link href="https://t8pium.github.io/projects/robotic-hand/" rel="canonical" />
-    <meta content="#0b0d10" name="theme-color" />
+    <meta content="#fafaf7" name="theme-color" />
     <meta content="article" property="og:type" />
     <meta content="t8pium" property="og:site_name" />
     <meta content="TeleHand Robotics | t8pium" property="og:title" />
@@ -21,7 +22,7 @@
       property="og:description"
     />
     <meta content="https://t8pium.github.io/projects/robotic-hand/" property="og:url" />
-    <meta content="https://t8pium.github.io/assets/social-preview.png" property="og:image" />
+    <meta content="https://t8pium.github.io/assets/social-preview.png?v=32" property="og:image" />
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta content="TeleHand Robotics project overview" property="og:image:alt" />
@@ -31,7 +32,7 @@
       content="A computer-vision robotic hand project exploring intuitive teleoperation, embedded control and tendon-driven actuation."
       name="twitter:description"
     />
-    <meta content="https://t8pium.github.io/assets/social-preview.png" name="twitter:image" />
+    <meta content="https://t8pium.github.io/assets/social-preview.png?v=32" name="twitter:image" />
 
     <style>
       .telehand-hero-meta {
@@ -62,7 +63,7 @@
         margin-top: 1.5rem;
         padding: 1rem 1.1rem;
         border-left: 2px solid var(--accent);
-        background: linear-gradient(90deg, rgba(225,167,93,.09), rgba(225,167,93,0));
+        background: var(--surface);
         color: var(--muted);
         font-size: 0.875rem;
       }
@@ -125,7 +126,7 @@
       .telehand-diagram {
         margin-top: 1.25rem;
         border: 1px solid var(--line-strong);
-        background: #0e1116;
+        background: var(--bg);
         overflow: hidden;
       }
       .telehand-diagram__head {
@@ -135,7 +136,7 @@
         align-items: end;
         padding: 1.1rem 1.2rem;
         border-bottom: 1px solid var(--line);
-        background: linear-gradient(180deg, #151a20 0%, #11151a 100%);
+        background: var(--surface);
       }
       .telehand-diagram__head h3 { font-size: 1rem; }
       .telehand-diagram__head p {
@@ -240,7 +241,7 @@
       }
       .telehand-version--next {
         border-color: var(--line-strong);
-        background: linear-gradient(180deg, #171b21 0%, var(--surface) 100%);
+        background: var(--surface);
       }
       .telehand-version__top {
         display: flex;
@@ -369,24 +370,6 @@
         font-size: .64rem;
         line-height: 1.5;
       }
-      .telehand-evidence-visual {
-        margin: 0 0 1rem;
-        border: 1px solid var(--line-strong);
-        background: var(--surface);
-        overflow: hidden;
-      }
-      .telehand-evidence-visual img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      .telehand-evidence-visual figcaption {
-        padding: .7rem .85rem;
-        color: var(--dim);
-        font-family: var(--mono);
-        font-size: .64rem;
-        border-top: 1px solid var(--line);
-      }
 
       @media (max-width: 900px) {
         .telehand-hero-meta,
@@ -415,96 +398,35 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="siteHeader">
-      <nav aria-label="Primary navigation" class="nav shell">
-        <a aria-label="t8pium — home" class="brand" href="/">
-          <img alt="" decoding="async" height="32" src="/assets/logo-mark.svg" width="32" />
-          <span>t8pium<span class="brand-period">.</span></span>
-        </a>
-        <button
-          aria-controls="navMenu"
-          aria-expanded="false"
-          class="nav-toggle"
-          hidden
-          id="navToggle"
-          type="button"
-        >
-          Menu <span aria-hidden="true">+</span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-          <li><a aria-current="location" href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#writing">Notes</a></li>
-          <li><a href="/#social">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+    <nav aria-label="Primary navigation" class="nav shell">
+      <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
+      <button hidden id="theme" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+      <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="/#work" aria-current="location">Projects</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#writing">Writings</a></li>
+        <li><a href="/#social">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
     <main class="project-page" id="main" tabindex="-1">
       <section class="page-hero">
         <div class="shell page-hero__grid">
           <div>
-            <a class="back-link" href="../../#work">← Back to selected work</a>
+            <a class="back-link" href="../../#work">All projects</a>
             <p class="page-eyebrow">TeleHand Robotics / Computer vision + mechatronics</p>
-            <h1>Natural hand motion, translated into robotic movement.</h1>
-            <p>
-              TeleHand Robotics is a computer-vision-driven robotic hand project
-              focused on turning natural human finger movement into real-time
-              physical actuation. The working prototype combines hand tracking,
-              motion mapping, Arduino control and tendon-driven mechanics.
-            </p>
+            <h1>TeleHand Robotics</h1>
+            <p>I built a hand that mirrors finger movements without a glove. A camera tracks the operator’s hand. Python converts the landmarks to commands and an Arduino drives five servos, each pulling a string tendon.</p>
 
-            <div class="telehand-hero-meta" aria-label="Project highlights">
-              <div>
-                <strong>Working prototype</strong>
-                <span>Vision → control → physical motion</span>
-              </div>
-              <div>
-                <strong>Markerless input</strong>
-                <span>No motion-capture glove required</span>
-              </div>
-              <div>
-                <strong>Next build planned</strong>
-                <span>3D-printed hand + Raspberry Pi vision</span>
-              </div>
-            </div>
-
-            <div class="telehand-callout">
-              The project started as a low-cost proof of concept built from
-              accessible materials. The next iteration focuses on a more rigid
-              3D-printed structure, cleaner actuation and a path toward
-              networked teleoperation.
-            </div>
+            <p class="status-note">Mark I is a physical proof of concept. The original source and calibration records are missing. I can show the mechanism, but I can’t quantify tracking accuracy or latency from the surviving photos.</p>
+            <div class="page-actions"><a href="#mechanism" class="button">Inspect the mechanism</a></div>
           </div>
-
           <aside class="page-panel" aria-label="Project status">
-            <div class="telehand-status-grid">
-              <div class="telehand-panel">
-                <span class="telehand-panel__label">Current</span>
-                <h3>Mark I prototype</h3>
-                <p>Cardboard hand, string tendons, five micro servos and Arduino control.</p>
-              </div>
-              <div class="telehand-panel">
-                <span class="telehand-panel__label">Next</span>
-                <h3>3D-printed build</h3>
-                <p>Rigid articulated hand, forearm-mounted servos and onboard Raspberry Pi vision.</p>
-              </div>
-            </div>
-            <div class="page-panel__body" style="margin-top:1.25rem">
-              <dl>
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Human-to-robot teleoperation</dd>
-                </div>
-                <div>
-                  <dt>Core stack</dt>
-                  <dd>Python, MediaPipe, Arduino</dd>
-                </div>
-                <div>
-                  <dt>Mechanism</dt>
-                  <dd>Tendon-driven finger actuation</dd>
-                </div>
-              </dl>
-            </div>
+            <figure><a href="/assets/telehand/prototype-evidence.svg"><img width="960" height="520" src="/assets/telehand/prototype-evidence.svg" alt="Open the Mark I build photos of the hand, five servos and assembled prototype."></a>
+              <figcaption class="cover-caption">Mark I · Cardboard fingers, string tendons and five micro servos. The 3D-printed Mark II is a plan.</figcaption>
+            </figure>
           </aside>
         </div>
       </section>
@@ -528,7 +450,7 @@
         </div>
 
         <div class="page-section-grid">
-          <h2>Current prototype</h2>
+          <h2 id="mechanism">Current prototype</h2>
           <div>
             <p>
               The first working version validates the complete control chain:
@@ -537,7 +459,7 @@
               Arduino drives five tendon-actuated fingers.
             </p>
 
-            <div class="telehand-diagram" role="img" aria-label="Current TeleHand prototype architecture">
+            <div class="telehand-diagram" role="group" aria-label="Current TeleHand prototype architecture">
               <div class="telehand-diagram__head">
                 <div>
                   <span class="telehand-panel__label">Diagram 01</span>
@@ -555,7 +477,7 @@
                 />
                 <figcaption>Current working architecture — the actual TeleHand prototype control chain.</figcaption>
               </figure>
-<div class="telehand-flow">
+<div class="telehand-flow" tabindex="0">
                 <div class="telehand-node">
                   <div class="telehand-node__icon">01</div>
                   <strong>Human hand motion</strong>
@@ -626,15 +548,7 @@
           <h2>Development</h2>
           <div>
             
-            <figure class="telehand-evidence-visual">
-              <img
-                src="/assets/telehand/prototype-evidence.svg"
-                  width="960" height="520"
-                alt="TeleHand Robotics prototype development evidence showing the Mark I tendon-driven hand, Arduino electronics, servo wiring and assembled test setup."
-                loading="lazy"
-              />
-              <figcaption>Mark I build record · Arduino and servo assembly. These images document the prototype. They do not establish tracking accuracy, latency or safe joint limits.</figcaption>
-            </figure>
+            <p>The surviving build photos show assembly and wiring. No measurements of joint limits, tracking error or latency are available.</p>
 
             <div class="telehand-version-grid">
               <article class="telehand-version">
@@ -683,7 +597,7 @@
         </div>
 
         <div class="page-section-grid">
-          <h2>Next-gen system</h2>
+          <h2>Mark II design proposal</h2>
           <div>
             <p>
               The planned upgrade moves vision processing onboard, improves
@@ -692,7 +606,7 @@
               networking, force sensing and future teleoperation experiments.
             </p>
 
-            <div class="telehand-diagram" role="img" aria-label="Planned next-generation TeleHand architecture">
+            <div class="telehand-diagram" role="group" aria-label="Planned next-generation TeleHand architecture">
               <div class="telehand-diagram__head">
                 <div>
                   <span class="telehand-panel__label">Diagram 02</span>
@@ -710,7 +624,7 @@
                 />
                 <figcaption>Planned Mark II architecture — 3D-printed structure, onboard vision and cleaner actuation.</figcaption>
               </figure>
-<div class="telehand-flow">
+<div class="telehand-flow" tabindex="0">
                 <div class="telehand-node">
                   <div class="telehand-node__icon">01</div>
                   <strong>Human motion</strong>
@@ -770,7 +684,7 @@
               </div>
             </div>
 
-            <div class="telehand-bom" aria-label="Planned bill of materials">
+            <div class="telehand-bom" role="group" aria-label="Planned bill of materials">
               <div class="telehand-bom__row"><span>Raspberry Pi 5 (8GB) starter kit</span><span>AED 850–950</span></div>
               <div class="telehand-bom__row"><span>Raspberry Pi Camera Module 3 / webcam</span><span>AED 210–265</span></div>
               <div class="telehand-bom__row"><span>5× MG90S metal-gear servos</span><span>AED 45–80</span></div>
@@ -856,7 +770,7 @@
         </div>
 
         <div class="page-section-grid">
-          <h2>Stack</h2>
+          <h2>Stack and planned hardware</h2>
           <div>
             <div class="detail-tags">
               <span>Python</span>
@@ -875,19 +789,13 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="shell footer-inner">
-        <p>
-          t8pium<span class="brand-period">.</span>
-          <span class="footer-location">Dubai, UAE</span>
-        </p>
-        <nav aria-label="Footer" class="footer-links">
-          <a href="https://github.com/t8pium/t8pium.github.io">Site source</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/">Back to portfolio ↑</a>
-        </nav>
-      </div>
-    </footer>
+    <footer class="footer"><div class="shell footer-inner">
+    <p>TOPIUM · Dubai, UAE</p>
+    <nav aria-label="Footer" class="footer-links">
+      <a href="https://github.com/t8pium/t8pium.github.io">Site source</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="/#home">Portfolio</a>
+    </nav>
+  </div></footer>
   </body>
 </html>

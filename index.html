@@ -3,466 +3,213 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script src="/assets/theme.js?v=31"></script>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta
-      content="t8pium — a Dubai-based student building Python tools, robotics prototypes, and reproducible market research. Code, experiments, and the thinking behind them."
+      content="Explore TOPIUM’s independent projects and writings, from software, robotics and market experiments to questions about behavior, decisions and stories."
       name="description"
     />
-    <title>t8pium — Tools, robotics &amp; market research</title>
+    <link rel="preload" as="image" media="(max-width: 760px)" fetchpriority="high" href="/assets/editorial/ideas-576.webp">
+    <link rel="preload" as="font" href="/assets/fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+    <title>TOPIUM — Projects, experiments &amp; writings</title>
     <link href="/assets/logo-mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/style.css?v=24" rel="stylesheet" />
-    <script defer="" src="/script.js?v=20"></script>
+    <link href="/style.css?v=32" rel="stylesheet" />
+    <script defer="" src="/script.js?v=32"></script>
     <link href="https://t8pium.github.io/" rel="canonical" />
-    <meta content="#0b0d10" name="theme-color" />
+    <meta content="#fafaf7" name="theme-color" />
     <meta content="website" property="og:type" />
     <meta content="t8pium" property="og:site_name" />
     <meta
-      content="t8pium — Tools, robotics &amp; market research"
+      content="TOPIUM — Projects, experiments &amp; writings"
       property="og:title"
     />
     <meta
-      content="t8pium — a Dubai-based student building Python tools, robotics prototypes, and reproducible market research. Code, experiments, and the thinking behind them."
+      content="Explore TOPIUM’s independent projects and writings, from software, robotics and market experiments to questions about behavior, decisions and stories."
       property="og:description"
     />
     <meta content="https://t8pium.github.io/" property="og:url" />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png"
+      content="https://t8pium.github.io/assets/social-preview.png?v=32"
       property="og:image"
     />
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta
-      content="t8pium — I build tools. I test ideas. Python, robotics and market research."
+      content="TOPIUM — I build things. I test ideas."
       property="og:image:alt"
     />
     <meta content="summary_large_image" name="twitter:card" />
     <meta
-      content="t8pium — Tools, robotics &amp; market research"
+      content="TOPIUM — Projects, experiments &amp; writings"
       name="twitter:title"
     />
     <meta
-      content="t8pium — a Dubai-based student building Python tools, robotics prototypes, and reproducible market research. Code, experiments, and the thinking behind them."
+      content="Explore TOPIUM’s independent projects and writings, from software, robotics and market experiments to questions about behavior, decisions and stories."
       name="twitter:description"
     />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png"
+      content="https://t8pium.github.io/assets/social-preview.png?v=32"
       name="twitter:image"
     />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="siteHeader">
-      <nav aria-label="Primary navigation" class="nav shell">
-        <a aria-label="t8pium — home" class="brand" href="/"
-          ><img
-            alt=""
-            decoding="async"
-            height="32"
-            src="/assets/logo-mark.svg"
-            width="32"
-          /><span>t8pium<span class="brand-period">.</span></span></a
-        >
-        <button
-          aria-controls="navMenu"
-          aria-expanded="false"
-          class="nav-toggle"
-          hidden=""
-          id="navToggle"
-          type="button"
-        >
-          Menu <span aria-hidden="true">+</span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#writing">Notes</a></li>
-          <li><a href="#social">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+    <nav aria-label="Primary navigation" class="nav shell">
+      <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
+      <button hidden id="theme" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+      <button hidden id="backgroundToggle" type="button" aria-label="Pause background rotation" title="Pause background rotation">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+          <path class="play" d="M6 3v18l14-9z"/>
+        </svg>
+      </button>
+      <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#writing">Writings</a></li>
+        <li><a href="#social">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+    <div id="watermark" aria-hidden="true"></div>
     <main id="main" tabindex="-1">
-      <section aria-labelledby="hero-title" class="hero shell" id="home">
-        <div class="hero-copy">
-          <p class="eyebrow">t8pium / Mechatronics student / Dubai, UAE</p>
-          <h1 id="hero-title">I build tools.<br />I test ideas.</h1>
-          <p class="hero-intro">
-            Python software, robotics prototypes, and reproducible market
-            research. I build small systems, test the assumptions, and document
-            what survives.
-          </p>
+      <section id="home" class="hero shell" aria-labelledby="hero-title">
+        <div class="intro">
+          <p class="eyebrow ruled">Dubai, UAE</p>
+          <h1 id="hero-title">I build things.<br>I test <em>ideas.</em></h1>
+          <p class="intro-text">I use code, experiments and writing to explore how things work and why people do what they do.</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#work"
-              >View projects <span aria-hidden="true">↓</span></a
-            ><a class="text-link" href="https://github.com/t8pium"
-              >GitHub <span aria-hidden="true">↗</span></a
-            >
+            <a class="button button--primary" href="#work"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Explore projects</a>
+            <a class="text-link" href="#writing"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 21 16 8m-10 9v-5l8-8a4.25 4.25 0 0 1 6 6l-4 4h-5l2.5 2.5L12 18H6z"/></svg>Read writings</a>
           </div>
         </div>
-        <aside aria-labelledby="focus-title" class="focus-note">
-          <p class="eyebrow">What I work on</p>
-          <h2 id="focus-title">Software, robotics, and research.</h2>
-          <dl class="focus-list">
-            <div>
-              <dt>Software</dt>
-              <dd>Python tools and local automation</dd>
-            </div>
-            <div>
-              <dt>Robotics</dt>
-              <dd>Vision, control, and mechatronics prototypes</dd>
-            </div>
-            <div>
-              <dt>Research</dt>
-              <dd>Experiments, controls, and reproducible evidence</dd>
-            </div>
-          </dl>
-        </aside>
+        <picture class="collage">
+          <source media="(max-width: 760px)" srcset="/assets/editorial/ideas-576.webp">
+          <img width="1024" height="788" fetchpriority="high" src="/assets/editorial/ideas-1024.webp" alt="A paper crane flies over mountains and a galaxy inside a marble head, beside a looping mathematical knot.">
+        </picture>
       </section>
-      <section aria-labelledby="work-title" class="section shell work-section" id="work">
-        <div class="section-heading work-heading">
-          <div>
-            <p class="eyebrow">01 / Selected work</p>
-            <h2 id="work-title">Things I’ve built and tested.</h2>
-          </div>
-          <p>
-            Seven projects across robotics, research and software.
-          </p>
-        </div>
-
-        <div
-          aria-labelledby="work-title"
-          aria-roledescription="carousel"
-          class="work-rail"
-          role="region"
-        >
-          <div class="work-rail__toolbar">
-            <p class="work-rail__hint">
-              <span aria-hidden="true">↔</span> Swipe, scroll, drag, or use the controls.
-            </p>
-            <div class="work-rail__controls">
-              <span aria-live="polite" class="work-rail__status" id="workStatus">1 / 7</span>
-              <button
-                aria-label="Previous project"
-                class="work-rail__button"
-                hidden
-                id="workPrev"
-                type="button"
-              >
-                ←
-              </button>
-              <button
-                aria-label="Next project"
-                class="work-rail__button"
-                hidden
-                id="workNext"
-                type="button"
-              >
-                →
-              </button>
+      <section class="section shell" id="work" aria-labelledby="work-title">
+        <div class="section-heading" id="archive">
+          <h2 id="work-title">Projects</h2>
+          <a href="#archive" id="expand" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>View all 7 projects</span></a>
+          <div id="browse" hidden>
+            <div class="position">
+              <span id="range" role="status" aria-atomic="true"></span>
+              <span class="track" aria-hidden="true"></span>
             </div>
-          </div>
-
-          <div class="work-rail__viewport" id="workCarousel" tabindex="0">
-            <div class="work-rail__track">
-              <article
-                aria-label="1 of 7"
-                aria-roledescription="slide"
-                class="work-card"
-                id="quant"
-                role="group"
-              >
-                <a
-                  aria-label="Open fair value gap research project"
-                  class="work-card__media"
-                  href="/projects/fvg-predictive-strength/"
-                >
-                  <img
-                    alt="Fair value gap research platform and experiment dashboard."
-                    decoding="async"
-                    height="675"
-                    loading="lazy"
-                    src="/assets/covers/fvg-research-cover.svg"
-                    width="1200"
-                  />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Research platform · Python</p>
-                  <h3><a href="/projects/fvg-predictive-strength/">Do fair value gaps predict price?</a></h3>
-                  <p class="work-card__summary">
-                    Nine controlled experiments test whether FVGs behave differently from matched ordinary price zones.
-                  </p>
-                  <dl class="work-card__facts">
-                    <div>
-                      <dt>Focus</dt>
-                      <dd>Reproducible market research</dd>
-                    </div>
-                    <div>
-                      <dt>Evidence</dt>
-                      <dd>+3.03 pp at 5m · +0.58 pp at 60m · +0.003 pp at ~1d</dd>
-                    </div>
-                  </dl>
-                  <p class="work-card__stack">Python / pandas / Streamlit / DuckDB</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="/projects/fvg-predictive-strength/">View project <span aria-hidden="true">→</span></a>
-                    <a class="text-link secondary-link" href="https://github.com/t8pium/fvg-predictive-strength" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                aria-label="2 of 7"
-                aria-roledescription="slide"
-                class="work-card"
-                role="group"
-              >
-                <a
-                  aria-label="Open TeleHand Robotics project"
-                  class="work-card__media"
-                  href="/projects/robotic-hand/"
-                >
-                  <img
-                    alt="TeleHand Robotics computer-vision hand control project."
-                    decoding="async"
-                    height="450"
-                    loading="lazy"
-                    src="/assets/covers/robotic-hand-flow.svg"
-                    width="800"
-                  />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Mechatronics · Computer vision</p>
-                  <h3><a href="/projects/robotic-hand/">TeleHand Robotics</a></h3>
-                  <p class="work-card__summary">
-                    Natural hand movement is translated into tendon-driven robotic motion through a markerless vision-to-hardware control pipeline.
-                  </p>
-                  <dl class="work-card__facts">
-                    <div>
-                      <dt>Focus</dt>
-                      <dd>Human-to-robot teleoperation</dd>
-                    </div>
-                    <div>
-                      <dt>Evidence</dt>
-                      <dd>Working Mark I prototype · 3D-printed next generation planned</dd>
-                    </div>
-                  </dl>
-                  <p class="work-card__stack">Python / MediaPipe / Arduino / Tendon mechanics</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="/projects/robotic-hand/">View project <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                aria-label="3 of 7"
-                data-project="manipulator-studio"
-                aria-roledescription="slide"
-                class="work-card"
-                role="group"
-              >
-                <a aria-label="Open TOPIUM Manipulator Studio project" class="work-card__media" href="/projects/manipulator-studio/">
-                  <img alt="Three-joint arm at home, with a baseball and separate approach and carry paths." decoding="async" height="900" loading="lazy" src="/assets/manipulator-studio/studio.png" width="1440" />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Robotics · Engineering simulation</p>
-                  <h3><a href="/projects/manipulator-studio/">TOPIUM Manipulator Studio</a></h3>
-                  <p class="work-card__summary">Compare how two- and three-joint arms grasp a baseball and carry it home around obstacles.</p>
-                  <dl class="work-card__facts">
-                    <div><dt>Focus</dt><dd>Robotic kinematics and motion planning</dd></div>
-                    <div><dt>Evidence</dt><dd>v1.2.0 · 10 scenarios · 135 unit and component tests · 22 browser tests</dd></div>
-                  </dl>
-                  <p class="work-card__stack">TypeScript / React / SVG / RRT-Connect</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="https://t8pium.github.io/topium-manipulator-studio/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
-                    <a class="text-link secondary-link" href="/projects/manipulator-studio/">Case study <span aria-hidden="true">→</span></a>
-                    <a class="text-link secondary-link" href="https://github.com/t8pium/topium-manipulator-studio" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                aria-label="4 of 7"
-                aria-roledescription="slide"
-                class="work-card"
-                role="group"
-              >
-                <a
-                  aria-label="Open Topium Dice Market project"
-                  class="work-card__media"
-                  href="/projects/topium-dice-market/"
-                >
-                  <img
-                    alt="Concept illustration for the coin-and-dice market simulator."
-                    decoding="async"
-                    height="720"
-                    loading="lazy"
-                    src="/assets/covers/topium-dice-market-cover.svg"
-                    width="1200"
-                  />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Simulation · Visualization</p>
-                  <h3><a href="/projects/topium-dice-market/">Topium Dice Market</a></h3>
-                  <p class="work-card__summary">
-                    A stochastic market simulator where coin flips set direction and dice determine movement.
-                  </p>
-                  <dl class="work-card__facts">
-                    <div>
-                      <dt>Focus</dt>
-                      <dd>Random processes made visual</dd>
-                    </div>
-                    <div>
-                      <dt>Evidence</dt>
-                      <dd>Working desktop prototype with candles, timeframes, and VWAP bands</dd>
-                    </div>
-                  </dl>
-                  <p class="work-card__stack">Python / Tkinter / Matplotlib</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="/projects/topium-dice-market/">View project <span aria-hidden="true">→</span></a>
-                    <a class="text-link secondary-link" href="https://github.com/t8pium/topium-dice-market" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                aria-label="5 of 7"
-                aria-roledescription="slide"
-                class="work-card"
-                role="group"
-              >
-                <a
-                  aria-label="Open Automatic Keyboard Presser project"
-                  class="work-card__media"
-                  href="/projects/automatic-keyboard-presser/"
-                >
-                  <img
-                    alt="Interface illustration showing key selection, repeat mode, and macro controls."
-                    decoding="async"
-                    height="675"
-                    loading="lazy"
-                    src="/assets/covers/automatic-keyboard-presser-cover.svg?v=2"
-                    width="1200"
-                  />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Desktop automation · Private source</p>
-                  <h3><a href="/projects/automatic-keyboard-presser/">Automatic Keyboard Presser</a></h3>
-                  <p class="work-card__summary">
-                    A visual desktop utility for repeat, hold, and recorded mouse-and-keyboard automation.
-                  </p>
-                  <dl class="work-card__facts">
-                    <div>
-                      <dt>Focus</dt>
-                      <dd>Fast local input automation</dd>
-                    </div>
-                    <div>
-                      <dt>Evidence</dt>
-                      <dd>Repeat, hold, hotkeys, and macro recording in one interface</dd>
-                    </div>
-                  </dl>
-                  <p class="work-card__stack">Python / Desktop GUI / Automation</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="/projects/automatic-keyboard-presser/">View project <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                aria-label="6 of 7"
-                aria-roledescription="slide"
-                class="work-card"
-                role="group"
-              >
-                <a
-                  aria-label="Open Instagram Highlight Toolkit project"
-                  class="work-card__media"
-                  href="/projects/instagram-highlight-toolkit/"
-                >
-                  <img
-                    alt="Illustration of the toolkit launcher menu for backup and restoration."
-                    decoding="async"
-                    height="675"
-                    loading="lazy"
-                    src="/assets/covers/instagram-toolkit-launcher-cover.svg?v=2"
-                    width="1200"
-                  />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Browser automation · Personal tool</p>
-                  <h3><a href="/projects/instagram-highlight-toolkit/">Instagram Highlight Toolkit</a></h3>
-                  <p class="work-card__summary">
-                    A local workflow for backing up highlights and restoring ordered stories through calibrated controls.
-                  </p>
-                  <dl class="work-card__facts">
-                    <div>
-                      <dt>Focus</dt>
-                      <dd>Repeatable local browser workflow</dd>
-                    </div>
-                    <div>
-                      <dt>Evidence</dt>
-                      <dd>Backup, ordered restore, dry runs, resume points, and launcher setup</dd>
-                    </div>
-                  </dl>
-                  <p class="work-card__stack">Python / Playwright / PyAutoGUI / OpenCV</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="/projects/instagram-highlight-toolkit/">View project <span aria-hidden="true">→</span></a>
-                    <a class="text-link secondary-link" href="https://github.com/t8pium/instagram-highlight-personal-archiver" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
-              <article aria-label="7 of 7" aria-roledescription="slide" class="work-card" role="group">
-                <a aria-label="Open TOPIUM USB Intro project" class="work-card__media" href="/projects/usb-intro/">
-                  <img alt="USB drive connected to a laptop displaying a welcome animation." decoding="async" height="675" loading="lazy" src="/assets/covers/usb-intro.svg" width="1200" />
-                </a>
-                <div class="work-card__content">
-                  <p class="work-card__kind">Windows utility · Beta</p>
-                  <h3><a href="/projects/usb-intro/">TOPIUM USB Intro</a></h3>
-                  <p class="work-card__summary">A Windows task launches a local GIF for one registered drive, then opens its folder.</p>
-                  <dl class="work-card__facts">
-                    <div><dt>Focus</dt><dd>Device matching and event handling</dd></div>
-                    <div><dt>Evidence</dt><dd>Automated tests passed · Physical USB tests pending</dd></div>
-                  </dl>
-                  <p class="work-card__stack">Python / PySide6 / Windows Task Scheduler</p>
-                  <div class="work-card__actions">
-                    <a class="text-link" href="/projects/usb-intro/">View project <span aria-hidden="true">→</span></a>
-                    <a class="text-link secondary-link" href="https://github.com/t8pium/topium-usb-intro">Source <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
-            </div>
+            <button aria-label="Previous project" aria-controls="workCarousel" type="button"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button aria-label="Next project" aria-controls="workCarousel" type="button"><svg class="" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </div>
         </div>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button type="button" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-filter="robotics">Robotics</button>
+            <button type="button" aria-pressed="false" data-filter="research">Research</button>
+            <button type="button" aria-pressed="false" data-filter="software">Software</button>
+          </div>
+        <p role="status" id="matches" class="sr-only"></p>
+        <ul class="index" id="workCarousel" aria-label="Projects">
+          <li data-fields="robotics software">
+            <div class="media"><picture><source media="(max-width: 760px)" srcset="/assets/manipulator-studio/studio-768.png"><img loading="lazy" src="/assets/manipulator-studio/studio.png" width="1440" height="900" alt="Simulator with a three-link arm, two planned tool paths and joint velocity plots."></picture></div>
+            <div class="card-body">
+              <p class="category">Simulation <span>v1.2.0</span></p>
+              <h3><a href="/projects/manipulator-studio/">Manipulator Studio<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>Compare two robot arms as they plan a path around obstacles to pick up a ball.</p>
+              <div class="chips"><span>TypeScript</span><span>React</span><span>SVG</span></div>
+              <div class="routes"><span>View project →</span><a href="https://t8pium.github.io/topium-manipulator-studio/">Live Demo</a><a href="https://github.com/t8pium/topium-manipulator-studio">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="robotics">
+            <div class="media"><img src="/assets/telehand/prototype-evidence.svg" width="960" height="520" loading="lazy" alt="Three build photos showing the cardboard fingers, Arduino wiring and assembled tendon mechanism."></div>
+            <div class="card-body">
+              <p class="category">Robotics <span>Mark I</span></p>
+              <h3><a href="/projects/robotic-hand/">TeleHand Robotics<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>A camera tracks my hand. Five servos pull string tendons to copy the movement in cardboard.</p>
+              <div class="chips"><span>Arduino</span><span>MediaPipe</span><span>Python</span></div>
+              <div class="routes"><span>View project →</span><a href="/projects/robotic-hand/#mechanism">Mechanism</a></div>
+            </div>
+          </li>
+          <li data-fields="research" id="quant">
+            <div class="media"><figure class="result"><figcaption>Touch rate difference <span>FVG minus control · percentage points</span></figcaption>
+            <div class="bar" data-horizon="5"><span>5 min</span><i aria-hidden="true" style="--size:97.6613%"></i><strong>+3.03</strong></div>
+            <div class="bar" data-horizon="15"><span>15 min</span><i aria-hidden="true" style="--size:46.8871%"></i><strong>+1.45</strong></div>
+            <div class="bar" data-horizon="30"><span>30 min</span><i aria-hidden="true" style="--size:30.8387%"></i><strong>+0.96</strong></div>
+            <div class="bar" data-horizon="60"><span>60 min</span><i aria-hidden="true" style="--size:18.6129%"></i><strong>+0.58</strong></div>
+            <div class="bar" data-horizon="240"><span>240 min</span><i aria-hidden="true" style="--size:8.0645%"></i><strong>+0.25</strong></div>
+            <div class="bar" data-horizon="1380"><span>1,380 min</span><i aria-hidden="true" style="--size:0.0968%"></i><strong>+0.003</strong></div>
+            </figure></div>
+            <div class="card-body">
+              <p class="category">Quantitative research <span>Published</span></p>
+              <h3><a href="/projects/fvg-predictive-strength/">FVG Predictive Strength<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>I compared 40,000 price gaps with matched controls. The early difference fades within a trading day.</p>
+              <div class="chips"><span>Python</span><span>MNQ</span><span>Statistics</span></div>
+              <div class="routes"><span>Read study →</span><a href="/reproducibility/fvg-predictive-strength/reference_results/deep1m_main_results.csv" download>CSV</a><a href="https://github.com/t8pium/fvg-predictive-strength">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/topium-dice-market-cover.svg" width="1200" height="720" loading="lazy" alt="Cover illustration for TOPIUM Dice Market."></div>
+            <div class="card-body">
+              <p class="category">Simulation <span>Prototype</span></p>
+              <h3><a href="/projects/topium-dice-market/">TOPIUM Dice Market<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>Coin flips set the direction. Dice set the size. Watch random moves turn into a price chart.</p>
+              <div class="chips"><span>Python</span><span>VWAP</span></div>
+              <div class="routes"><span>View project →</span><a href="https://github.com/t8pium/topium-dice-market">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/automatic-keyboard-presser-cover.svg" width="1200" height="675" loading="lazy" alt="Cover illustration for Automatic Keyboard Presser."></div>
+            <div class="card-body">
+              <p class="category">Automation <span>Private</span></p>
+              <h3><a href="/projects/automatic-keyboard-presser/">Automatic Keyboard Presser<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>A desktop tool for repeating keyboard and mouse inputs. Physical Windows testing is pending.</p>
+              <div class="chips"><span>Python</span><span>Windows</span></div>
+              <div class="routes"><span>View project →</span></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/instagram-toolkit-launcher-cover.svg" width="1200" height="675" loading="lazy" alt="Cover illustration for Instagram Highlight Toolkit."></div>
+            <div class="card-body">
+              <p class="category">Media <span>Personal tool</span></p>
+              <h3><a href="/projects/instagram-highlight-toolkit/">Instagram Highlight Toolkit<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>Back up highlights locally and prepare stories for restoration in their original order.</p>
+              <div class="chips"><span>Python</span><span>Windows</span></div>
+              <div class="routes"><span>View project →</span><a href="https://github.com/t8pium/instagram-highlight-personal-archiver">Source</a></div>
+            </div>
+          </li>
+          <li data-fields="software">
+            <div class="media"><img src="/assets/covers/usb-intro.svg" width="1200" height="675" loading="lazy" alt="Cover illustration for TOPIUM USB Intro."></div>
+            <div class="card-body">
+              <p class="category">Automation <span>Windows beta</span></p>
+              <h3><a href="/projects/usb-intro/">TOPIUM USB Intro<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>A recognized USB drive triggers a short welcome animation. Physical testing is pending.</p>
+              <div class="chips"><span>Python</span><span>PySide6</span></div>
+              <div class="routes"><span>View project →</span><a href="https://github.com/t8pium/topium-usb-intro">Source</a></div>
+            </div>
+          </li>
+        </ul>
       </section>
-      <section aria-labelledby="about-title" class="section shell" id="about">
-        <div class="about-layout">
-          <div>
-            <p class="eyebrow">02 / About</p>
-            <h2 id="about-title">
-              Analysis needs<br />something to show for it.
-            </h2>
-          </div>
-          <div class="prose">
-            <p class="lede">
-              I’m a Dubai-based student interested in AI, robotics, and how
-              systems behave under pressure.
-            </p>
-            <p>
-              My pattern is to take a messy problem apart, find the structure
-              underneath, and build something I can test. That might be a moving
-              prototype, a local tool, or a market hypothesis that needs a
-              proper control.
-            </p>
-            <p>
-              The work here is also a filter against overthinking. I care about
-              the reasoning, but I want it to end in code, a result, or an
-              explanation someone else can inspect.
-            </p>
-            <p class="working-line">
-              Find the pattern. Build the proof. Explain the thinking.
-            </p>
-          </div>
+      <section class="section shell" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <h2 id="about-title">About me</h2>
         </div>
-        <div class="academic-record" id="academics">
+        <div class="profile">
+          <div class="personal">
+            <p class="lead">I’m a <em>mechatronic engineering</em> student in Dubai.</p>
+            <p class="bio">I like testing my intuition against something I can see. If I pull a string on a cardboard hand, which joint bends first? What changes if I move the string?</p>
+            <p class="bio">I’m curious about machine learning and human behavior. I also love philosophy, storytelling and poetry.</p>
+            <div class="connections">
+              <a class="button button--primary" href="#social">Get in touch ↓</a>
+              <a href="https://github.com/t8pium" aria-label="GitHub @t8pium" title="GitHub"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><g id="icon-GitHub"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.3-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.7.42.36.78 1.06.78 2.14v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></g></svg></a>
+              <a href="https://www.instagram.com/t8pium" aria-label="Instagram @t8pium" title="Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><g id="icon-Instagram"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5.7"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.35"/></g></svg></a>
+              <a href="https://www.tiktok.com/@t8pium" aria-label="TikTok @t8pium" title="TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><g id="icon-TikTok"><path d="M13 1h3.8A5.8 5.8 0 0 0 22.5 6.7v3.9a9.6 9.6 0 0 1-5.7-1.9v7.1A7.2 7.2 0 1 1 10.6 8.7v4a3.35 3.35 0 1 0 2.4 3.2z"/></g></svg></a>
+            </div>
+          </div>
+          <div class="academic-record" id="academics">
           <div>
-            <h3>Academic record</h3>
+            <h3>School &amp; exams</h3>
             <p>American curriculum · High school</p>
           </div>
           <dl class="academic-summary">
@@ -479,8 +226,7 @@
               <dd>8.0<span> / 9</span></dd>
             </div>
           </dl>
-          <details class="academic-details">
-            <summary>Subject scores &amp; test breakdown</summary>
+
             <div class="academic-breakdown">
               <div>
                 <h4>Advanced Placement</h4>
@@ -529,90 +275,58 @@
                 </dl>
               </div>
             </div>
-          </details>
+          </div>
         </div>
       </section>
-      <section
-        aria-labelledby="writing-title"
-        class="section shell"
-        id="writing"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">03 / Notes &amp; questions</p>
-            <h2 id="writing-title">The thinking outside the code.</h2>
-          </div>
-          <p>
-            Working outlines on people, decisions, and stories. These are
-            starting points for longer pieces.
-          </p>
-        </div>
-        <div class="writing-list">
-          <a href="/writing/character-psychology/"
-            ><span class="note-index">01</span>
-            <div>
-              <h3>Behavior under pressure</h3>
-              <p>What do people protect when their values become expensive?</p>
+      <section class="section shell" id="writing" aria-labelledby="writing-title">
+        <div class="section-heading"><h2 id="writing-title">Writings</h2></div>
+        <div class="shelf">
+          <article>
+            <img src="/assets/editorial/character-psychology.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Psychology <span>Outline</span></p>
+              <h3><a href="/writing/character-psychology/">Behavior under pressure<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>What does a person protect when the image they have of themselves starts costing them something?</p>
             </div>
-            <span class="note-status"
-              >Outline <span aria-hidden="true">→</span></span
-            ></a
-          >
-          <a href="/writing/decision-making/"
-            ><span class="note-index">02</span>
-            <div>
-              <h3>Tradeoffs and incentives</h3>
+          </article>
+          <article>
+            <img src="/assets/editorial/decision-making.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Decisions <span>Outline</span></p>
+              <h3><a href="/writing/decision-making/">Tradeoffs and incentives<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
               <p>What choice makes sense once every option has a cost?</p>
             </div>
-            <span class="note-status"
-              >Outline <span aria-hidden="true">→</span></span
-            ></a
-          >
-          <a href="/writing/story-structure/"
-            ><span class="note-index">03</span>
-            <div>
-              <h3>Conflict into consequence</h3>
-              <p>How does a story make a choice feel inevitable?</p>
+          </article>
+          <article>
+            <img src="/assets/editorial/story-structure.svg" width="480" height="300" alt="" loading="lazy">
+            <div class="article-body">
+              <p class="category">Storytelling <span>Outline</span></p>
+              <h3><a href="/writing/story-structure/">Conflict into consequence<svg class="out" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p>How does a story make a choice feel inevitable without making it feel predictable?</p>
             </div>
-            <span class="note-status"
-              >Outline <span aria-hidden="true">→</span></span
-            ></a
-          >
+          </article>
         </div>
       </section>
-      <section
-        aria-labelledby="social-title"
-        class="section contact shell"
-        id="social"
-      >
+      <section class="section shell split" id="social" aria-labelledby="social-title">
         <div>
-          <p class="eyebrow">04 / Contact</p>
-          <h2 id="social-title">Have something interesting?</h2>
-          <p>A project, a question, or a good reason to rethink one of mine.</p>
-          <a class="contact-email" href="/contact/"
-            >topium.dev@gmail.com <span aria-hidden="true">→</span></a
-          >
+          <h2 id="social-title">Get in touch</h2>
+          <p class="bio">For internships, collaborations or a question about something you read here, send me a message.</p>
+          <a class="contact-email" href="/contact/">topium.dev@gmail.com</a>
         </div>
-        <div class="contact-links">
-          <a href="https://github.com/t8pium">GitHub <span>@t8pium ↗</span></a
-          ><a href="https://www.instagram.com/t8pium"
-            >Instagram <span>@t8pium ↗</span></a
-          ><a href="https://x.com/t0pium">X <span>@t0pium ↗</span></a>
+        <div class="notes">
+          <a href="https://github.com/t8pium"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-GitHub"/></svg>GitHub <span>@t8pium</span></a>
+          <a href="https://www.instagram.com/t8pium"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-Instagram"/></svg>Instagram <span>@t8pium</span></a>
+          <a href="https://www.tiktok.com/@t8pium"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-TikTok"/></svg>TikTok <span>@t8pium</span></a>
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <div class="shell footer-inner">
-        <p>
-          t8pium<span class="brand-period">.</span>
-          <span class="footer-location">Dubai, UAE</span>
-        </p>
-        <nav aria-label="Footer" class="footer-links">
-          <a href="https://github.com/t8pium/t8pium.github.io">Site source</a
-          ><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a
-          ><a href="#home">Back to top ↑</a>
-        </nav>
-      </div>
-    </footer>
+    <footer class="footer"><div class="shell footer-inner">
+    <p>TOPIUM · Dubai, UAE</p>
+    <nav aria-label="Footer" class="footer-links">
+      <a href="https://github.com/t8pium/t8pium.github.io">Site source</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="#home">Back to top</a>
+    </nav>
+  </div></footer>
   </body>
 </html>

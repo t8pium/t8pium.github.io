@@ -3,6 +3,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script src="/assets/theme.js?v=31"></script>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta
       content="A quantitative FVG study with frozen CME MNQ evidence and a public 2010–2026 Nasdaq-100 replication platform."
@@ -10,14 +11,14 @@
     />
     <title>Fair Value Gaps — Predictive Strength Study | t8pium</title>
     <link href="/assets/logo-mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/style.css?v=13" rel="stylesheet" />
-    <link href="/research.css?v=2" rel="stylesheet" />
-    <script defer="" src="/script.js?v=16"></script>
+    <link href="/style.css?v=32" rel="stylesheet" />
+    <link href="/research.css?v=31" rel="stylesheet" />
+    <script defer="" src="/script.js?v=32"></script>
     <link
       href="https://t8pium.github.io/projects/fvg-predictive-strength/"
       rel="canonical"
     />
-    <meta content="#0b0d10" name="theme-color" />
+    <meta content="#fafaf7" name="theme-color" />
     <meta content="article" property="og:type" />
     <meta content="t8pium" property="og:site_name" />
     <meta
@@ -33,13 +34,13 @@
       property="og:url"
     />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png"
+      content="https://t8pium.github.io/assets/social-preview.png?v=32"
       property="og:image"
     />
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta
-      content="t8pium — I build tools. I test ideas. Python, robotics and market research."
+      content="TOPIUM — I build things. I test ideas."
       property="og:image:alt"
     />
     <meta content="summary_large_image" name="twitter:card" />
@@ -52,100 +53,53 @@
       name="twitter:description"
     />
     <meta
-      content="https://t8pium.github.io/assets/social-preview.png"
+      content="https://t8pium.github.io/assets/social-preview.png?v=32"
       name="twitter:image"
     />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="siteHeader">
-      <nav aria-label="Primary navigation" class="nav shell">
-        <a aria-label="t8pium — home" class="brand" href="/"
-          ><img
-            alt=""
-            decoding="async"
-            height="32"
-            src="/assets/logo-mark.svg"
-            width="32"
-          /><span>t8pium<span class="brand-period">.</span></span></a
-        >
-        <button
-          aria-controls="navMenu"
-          aria-expanded="false"
-          class="nav-toggle"
-          hidden=""
-          id="navToggle"
-          type="button"
-        >
-          Menu <span aria-hidden="true">+</span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-          <li><a aria-current="location" href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#writing">Notes</a></li>
-          <li><a href="/#social">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+    <nav aria-label="Primary navigation" class="nav shell">
+      <a aria-label="TOPIUM home" class="brand" href="/"><img alt="" width="36" height="36" src="/assets/logo-mark.svg">TOPIUM</a>
+      <button hidden id="theme" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+      <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" hidden id="navToggle" type="button">Menu</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="/#work" aria-current="location">Projects</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#writing">Writings</a></li>
+        <li><a href="/#social">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
     <main class="project-page research-page" id="main" tabindex="-1">
       <section class="page-hero">
         <div class="shell page-hero__grid">
           <div>
             <a class="back-link" href="../../#quant"
-              >← Back to quantitative projects</a
+              >Research</a
             >
             <p class="page-eyebrow">
               Quantitative research / Market microstructure
             </p>
             <h1>Do Fair Value Gaps predict price?</h1>
-            <p>
-              The core published study is a falsification-style analysis of MNQ
-              futures from 2020–2026. A separate public 2010–2026 Nasdaq-100
-              proxy track now repeats the same hypotheses over a much longer
-              price history without replacing the futures evidence.
-            </p>
-            <div class="verdict">
-              <p>
-                <b>Published MNQ conclusion:</b> FVGs are not statistically
-                empty, but their predictive information is weak, short-lived,
-                and context-dependent. Fresh lower-timeframe gaps show a small
-                attraction effect, while first-touch rejection is modestly
-                stronger than at comparable ordinary zones. The evidence does
-                <strong>not</strong> support a persistent magnetic force or an
-                FVG-only trading edge.
-              </p>
-            </div>
-            <div aria-label="Study conclusion at a glance" class="metric-strip">
-              <div>
-                <span>Fresh 1m attraction</span><strong>+3.03 pp @ 5m</strong>
-              </div>
-              <div>
-                <span>First-touch reaction</span><strong>≈ +1–2 pp</strong>
-              </div>
-              <div>
-                <span>Strongest condition</span><strong>Freshness + LTF</strong>
-              </div>
-            </div>
+            <p>I compared mechanically defined fair value gaps in MNQ futures with ordinary price zones matched on market conditions. The question is whether price returns to a gap more often.</p>
+            <div class="verdict"><p><b>Published MNQ result</b> · The difference is small and short-lived. A first touch also shows a modest reaction effect. Neither result establishes an FVG-only trading edge.</p></div>
             <div class="page-actions">
-              <a
-                class="text-link"
-                href="https://github.com/t8pium/fvg-predictive-strength"
-                >Source &amp; local research app →</a
-              ><a class="text-link" href="#experiments">Browse experiments →</a>
+              <a class="button button--primary" href="#reproduce">Reproduce the study</a>
+              <a class="text-link" href="#experiments">Experiments</a>
+              <a class="text-link" href="../../fvg-predictive-strength/">Full report</a>
             </div>
           </div>
           <aside class="page-panel">
-            <div class="page-panel__cover research-cover-card">
-              <img
-                alt="Stylized chart showing fair value gap zones and a price path"
-                decoding="async"
-                height="900"
-                loading="lazy"
-                src="../../assets/covers/fvg-research-cover.svg"
-                width="1600"
-              />
-            </div>
-            <div class="cover-caption">Project illustration</div>
+            <figure class="result"><figcaption>Difference in touch rates <span>FVG minus control · percentage points</span></figcaption>
+            <div class="bar" data-horizon="5"><span>5 min</span><i aria-hidden="true" style="--size:97.6613%"></i><strong>+3.03</strong></div>
+            <div class="bar" data-horizon="15"><span>15 min</span><i aria-hidden="true" style="--size:46.8871%"></i><strong>+1.45</strong></div>
+            <div class="bar" data-horizon="30"><span>30 min</span><i aria-hidden="true" style="--size:30.8387%"></i><strong>+0.96</strong></div>
+            <div class="bar" data-horizon="60"><span>60 min</span><i aria-hidden="true" style="--size:18.6129%"></i><strong>+0.58</strong></div>
+            <div class="bar" data-horizon="240"><span>240 min</span><i aria-hidden="true" style="--size:8.0645%"></i><strong>+0.25</strong></div>
+            <div class="bar" data-horizon="1380"><span>1,380 min</span><i aria-hidden="true" style="--size:0.0968%"></i><strong>+0.003</strong></div>
+            <a href="/reproducibility/fvg-predictive-strength/reference_results/deep1m_main_results.csv" download>Frozen results (CSV)</a></figure>
             <div class="page-panel__body">
               <dl>
                 <div>
@@ -166,7 +120,7 @@
                 </div>
                 <div>
                   <dt>Research status</dt>
-                  <dd>Published MNQ + public replication platform</dd>
+                  <dd>MNQ published · NSX/USD replication unfinished</dd>
                 </div>
               </dl>
             </div>
@@ -174,6 +128,16 @@
         </div>
       </section>
       <section class="page-content shell">
+        <div class="page-section-grid">
+          <h2 id="reproduce">How to check the result</h2>
+          <div>
+            <ol>
+              <li><b>Check the arithmetic.</b> In the <a href="/reproducibility/fvg-predictive-strength/reference_results/deep1m_main_results.csv" download>one-minute reference CSV</a>, subtract Control from FVG for <code>touch_5</code>. Multiply by 100. The difference is (0.707325 − 0.67705) × 100 = 3.0275 percentage points.</li>
+              <li><b>Inspect the comparison.</b> Read the <a href="experiments/00-methodology/">data and timing rules</a> and <a href="experiments/02-matched-attraction/">matching procedure</a>. The deep test sampled 40,000 eligible gaps, with five controls per event. Compare the <a href="experiments/09-out-of-sample/">later holdout</a> before generalising.</li>
+              <li><b>Rerun locally.</b> Start with the <a href="#setup">code and setup instructions</a>. An exact futures rerun requires appropriately licensed MNQ data. The <a href="/fvg-predictive-strength/public-nasdaq/">public NSX/USD workflow</a> uses another instrument. The complete replication is still unfinished.</li>
+            </ol>
+          </div>
+        </div>
         <div class="page-section-grid">
           <h2>Research question</h2>
           <div>
@@ -581,10 +545,10 @@
             <div class="source-links">
               <a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/docs/TEMPORAL_ATTRACTION_REACTION_STUDY.md"
-                >Full temporal study ↗</a
+                >Full temporal study</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/research_v2/findings/temporal_attraction_reaction_2026-09-20.json"
-                >Machine-readable findings ↗</a
+                >Machine-readable findings</a
               >
             </div>
           </div>
@@ -693,13 +657,13 @@
             <div class="source-links">
               <a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/docs/CHAT_RESEARCH_ARCHIVE_2026-09-20.md"
-                >Full chat research &amp; platform archive ↗</a
+                >Full chat research &amp; platform archive</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/docs/PLATFORM_GUIDE.md"
-                >Research Platform guide ↗</a
+                >Research Platform guide</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/docs/SCIENTIFIC_AUDIT.md"
-                >Scientific audit ↗</a
+                >Scientific audit</a
               >
             </div>
           </div>
@@ -754,18 +718,18 @@
             </p>
             <div class="source-links">
               <a href="../../fvg-predictive-strength/public-nasdaq/"
-                >Public Nasdaq status report ↗</a
+                >Public Nasdaq status report</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/docs/PUBLIC_NASDAQ_RESEARCH.md"
-                >Public Nasdaq research track ↗</a
+                >Public Nasdaq research track</a
               ><a href="https://github.com/t8pium/fvg-predictive-strength"
-                >Research Platform v5 ↗</a
+                >Research Platform v5</a
               >
             </div>
           </div>
         </div>
         <div class="page-section-grid">
-          <h2>Code &amp; reproduction</h2>
+          <h2 id="setup">Code &amp; reproduction</h2>
           <div>
             <p>
               The full experiment code is public. The original analysis scripts
@@ -788,18 +752,18 @@ START_HERE.bat
 # Other platforms: follow the repository setup guide</code></pre>
             <div class="source-links">
               <a href="../../fvg-predictive-strength/"
-                >Full static research report ↗</a
+                >Full static research report</a
               ><a href="https://github.com/t8pium/fvg-predictive-strength"
-                >Open research repository ↗</a
+                >Open research repository</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/archive/refs/heads/main.zip"
                 >Download interactive lab ZIP ↓</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/blob/main/docs/EXPERIMENTS.md"
-                >Exact experiment documentation ↗</a
+                >Exact experiment documentation</a
               ><a
                 href="https://github.com/t8pium/fvg-predictive-strength/tree/main/src/original"
-                >Original analysis scripts ↗</a
+                >Original analysis scripts</a
               >
             </div>
             <p>
@@ -826,7 +790,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → high raw fill, weak inference</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a
                 class="experiment-card"
@@ -839,14 +803,14 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → small short-horizon attraction</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/03-age-decay/"
                 ><span class="exp-no">Experiment 03</span>
                 <h3>Age decay</h3>
                 <p>Conditional probability after a gap survives unfilled.</p>
                 <span class="exp-result">Result → strength decays rapidly</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/04-continuation/"
                 ><span class="exp-no">Experiment 04</span>
@@ -857,7 +821,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → inconsistent / no stable rule</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/05-retest-reaction/"
                 ><span class="exp-no">Experiment 05</span>
@@ -868,7 +832,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → small positive reaction on every TF</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/06-midpoint/"
                 ><span class="exp-no">Experiment 06</span>
@@ -879,7 +843,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → conditional, not universal</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/07-body-acceptance/"
                 ><span class="exp-no">Experiment 07</span>
@@ -890,7 +854,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → exact CE weak; 4H 45–50% exploratory</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/08-controls-regimes/"
                 ><span class="exp-no">Experiment 08</span>
@@ -901,7 +865,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → FVG adds some info; distance dominates</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/09-out-of-sample/"
                 ><span class="exp-no">Experiment 09</span>
@@ -911,7 +875,7 @@ START_HERE.bat
                 </p>
                 <span class="exp-result"
                   >Result → LTF short-horizon survives best</span
-                ><span class="exp-open">Open experiment ↗</span></a
+                ><span class="exp-open">Open experiment</span></a
               >
               <a class="experiment-card" href="experiments/00-methodology/"
                 ><span class="exp-no">Methods</span>
@@ -921,7 +885,7 @@ START_HERE.bat
                   ambiguity, and statistical practice.
                 </p>
                 <span class="exp-result">Reproducibility notes</span
-                ><span class="exp-open">Open methods ↗</span></a
+                ><span class="exp-open">Open methods</span></a
               >
             </div>
           </div>
@@ -992,18 +956,13 @@ START_HERE.bat
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <div class="shell footer-inner">
-        <p>
-          t8pium<span class="brand-period">.</span>
-          <span class="footer-location">Dubai, UAE</span>
-        </p>
-        <nav aria-label="Footer" class="footer-links">
-          <a href="https://github.com/t8pium/t8pium.github.io">Site source</a
-          ><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a
-          ><a href="/">Back to portfolio ↑</a>
-        </nav>
-      </div>
-    </footer>
+    <footer class="footer"><div class="shell footer-inner">
+    <p>TOPIUM · Dubai, UAE</p>
+    <nav aria-label="Footer" class="footer-links">
+      <a href="https://github.com/t8pium/t8pium.github.io">Site source</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="/#home">Portfolio</a>
+    </nav>
+  </div></footer>
   </body>
 </html>

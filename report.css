@@ -40,7 +40,7 @@
 }
 .pill {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--dim);
 }
 .summary,
@@ -78,7 +78,7 @@
   padding: 1rem 1.25rem;
   margin-block: 1.5rem;
   background: var(--surface);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .answer strong,
 .takeaway strong {
@@ -141,7 +141,7 @@
   margin-top: 1.5rem;
 }
 .panel p {
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .panel dl > div {
   display: grid;

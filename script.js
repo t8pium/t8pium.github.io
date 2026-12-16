@@ -4,7 +4,7 @@
   const toggle = document.getElementById("navToggle");
   const menu = document.getElementById("navMenu");
   if (!nav || !toggle || !menu) return;
-  const mobile = window.matchMedia("(max-width: 700px)");
+  const mobile = window.matchMedia("(max-width: 760px)");
   const links = [...menu.querySelectorAll("a")];
   const closeMenu = (restoreFocus = false) => {
     toggle.setAttribute("aria-expanded", "false");
@@ -89,6 +89,8 @@
       if (section.getBoundingClientRect().top <= cutoff)
         current = `#${section.id}`;
     }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
+      current = "#social";
     links.forEach((link) => {
       if (link.hash === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -106,146 +108,165 @@
   markCurrent();
 })();
 
-/* Selected work rail: progressive enhancement only; native horizontal scroll remains usable without JS. */
+// The drawing uses the Studio home pose. SVG rotations run clockwise.
 (() => {
-  const viewport = document.getElementById("workCarousel");
-  const prev = document.getElementById("workPrev");
-  const next = document.getElementById("workNext");
-  const status = document.getElementById("workStatus");
-  if (!viewport || !prev || !next || !status) return;
+  const elbow = document.getElementById("elbow");
+  if (!elbow) return;
+  const arm = document.getElementById("forearm");
+  const degrees = document.getElementById("degrees");
+  function draw() {
+    const joint2 = elbow.valueAsNumber;
+    arm.setAttribute("transform", "rotate(" + (-69 - joint2) + ")");
+    document.getElementById("wrist-label").setAttribute("transform", "rotate(" + (69 + joint2) + ")");
+    degrees.value = joint2.toString().replace("-", "−") + "°";
+    elbow.setAttribute("aria-valuetext", joint2 + " degrees");
+  }
+  elbow.addEventListener("input", draw);
+  document.getElementById("reset").addEventListener("click", () => {
+    elbow.value = elbow.defaultValue;
+    draw();
+  });
+  draw();
+  elbow.closest(".sweep").hidden = false;
 
-  const slides = [...viewport.querySelectorAll(".work-card")];
-  if (!slides.length) return;
+})();
 
-  prev.hidden = false;
-  next.hidden = false;
+// The decorative mark is static until its pause control is available.
+(() => {
+  const mark = document.getElementById("watermark");
+  const button = document.getElementById("backgroundToggle");
+  if (!mark || !button) return;
+  button.hidden = false;
+  mark.classList.add("rotating");
+  button.addEventListener("click", () => {
+    const paused = mark.classList.toggle("paused");
+    button.classList.toggle("paused", paused);
+    button.title = paused ? "Resume background rotation" : "Pause background rotation";
+    button.setAttribute("aria-label", button.title);
+  });
+})();
 
-  const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-  const nearestIndex = () => {
-    const left = viewport.scrollLeft;
-    let best = 0;
-    let distance = Infinity;
-    slides.forEach((slide, index) => {
-      const delta = Math.abs(slide.offsetLeft - slides[0].offsetLeft - left);
-      if (delta < distance) {
-        distance = delta;
-        best = index;
-      }
+// One collection serves both the sliding view and the complete, filterable grid.
+(() => {
+  const list = document.getElementById("workCarousel");
+  if (!list) return;
+  const cards = [...list.children];
+  const browse = document.getElementById("browse");
+  const [previous, next] = browse.querySelectorAll("button");
+  const range = document.getElementById("range");
+  const expand = document.getElementById("expand");
+  const filters = document.querySelector(".filters");
+  const buttons = [...filters.querySelectorAll("button")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let grid, frame;
+  function filter(button) {
+    const field = button.dataset.filter;
+    buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    cards.forEach(card => {
+      card.hidden = field !== "all" && !card.dataset.fields.split(" ").includes(field);
     });
-    return best;
-  };
-
-  const update = () => {
-    const index = nearestIndex();
-    const visible = slides.filter((slide) => {
-      const box = slide.getBoundingClientRect();
-      const rail = viewport.getBoundingClientRect();
-      return Math.min(box.right, rail.right) - Math.max(box.left, rail.left) >= box.width / 2;
-    });
-    const first = visible.length ? slides.indexOf(visible[0]) + 1 : index + 1;
-    const last = visible.length ? slides.indexOf(visible[visible.length - 1]) + 1 : first;
-    status.textContent = `${first === last ? first : first + "–" + last} / ${slides.length}`;
-    prev.disabled = viewport.scrollLeft <= 2;
-    next.disabled = viewport.scrollLeft >= maxScroll() - 2;
-  };
-
-  const go = (index) => {
-    const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
-    if (!target) return;
-    viewport.scrollTo({
-      left: target.offsetLeft - slides[0].offsetLeft,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
-  };
-
-  prev.addEventListener("click", () => go(nearestIndex() - 1));
-  next.addEventListener("click", () => go(nearestIndex() + 1));
-
-  viewport.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      go(nearestIndex() - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      go(nearestIndex() + 1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      go(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      go(slides.length - 1);
+    const count = cards.filter(card => !card.hidden).length;
+    document.getElementById("matches").textContent =
+      count + (count === 1 ? " project" : " projects") + " shown.";
+  }
+  buttons.forEach(button => button.addEventListener("click", () => filter(button)));
+  function step() {
+    return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+  }
+  const index = () => Math.max(0, Math.round(list.scrollLeft / step()));
+  function go(position) {
+    const left = Math.max(0, Math.min(cards.length - 1, position)) * step();
+    list.scrollTo({ left, behavior: reduced.matches ? "instant" : "smooth" });
+  }
+  function update() {
+    frame = null;
+    if (grid) return;
+    const first = index() + 1;
+    const count = Math.max(1, Math.round(list.clientWidth / step()));
+    const last = Math.min(cards.length, first + count - 1);
+    const label = (count === 1 ? first : first + "–" + last) + " of " + cards.length;
+    if (range.textContent !== label) {
+      range.textContent = label;
+      browse.style.setProperty("--start", 100 * (first - 1) / cards.length + "%");
+      browse.style.setProperty("--width", 100 * (last - first + 1) / cards.length + "%");
     }
+    previous.setAttribute("aria-disabled", String(first === 1));
+    next.setAttribute("aria-disabled", String(last === cards.length));
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function mode() {
+    const all = ["#archive", "#quant", "#workCarousel"].includes(location.hash);
+    if (grid === all && location.hash !== "#quant") return;
+    grid = all;
+    cards.forEach(card => card.hidden = false);
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(!i)));
+    document.getElementById("matches").textContent = "";
+    filters.hidden = !grid;
+    browse.hidden = grid;
+    expand.href = grid ? "#work" : "#archive";
+    expand.querySelector("span").textContent = grid ? "Back to gallery" : "View all " + cards.length + " projects";
+    expand.hidden = false;
+    list.classList.toggle("rail", !grid);
+    if (grid) list.removeAttribute("tabindex");
+    else list.tabIndex = 0;
+    list.scrollLeft = 0;
+    update();
+    if (location.hash === "#quant") document.getElementById("quant").scrollIntoView();
+  }
+  window.addEventListener("hashchange", mode);
+  mode();
+  list.addEventListener("scroll", schedule, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(list);
+  window.addEventListener("resize", schedule, { passive: true });
+  previous.addEventListener("click", () => go(index() - 1));
+  next.addEventListener("click", () => go(index() + 1));
+  list.addEventListener("keydown", (event) => {
+    if (grid || event.altKey || event.ctrlKey || event.metaKey) return;
+    const positions = { ArrowLeft: index() - 1, ArrowRight: index() + 1,
+      Home: 0, End: cards.length - 1 };
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    const target = Math.max(0, Math.min(cards.length - 1,
+      event.target === list ? positions[event.key] :
+      cards.indexOf(event.target.closest("li")) + (event.key === "ArrowLeft" ? -1 : 1)));
+    const position = ["Home", "End"].includes(event.key) ? positions[event.key] : target;
+    if (event.target !== list) cards[position].querySelector("h3 a").focus({ preventScroll: true });
+    go(position);
   });
-
-  viewport.addEventListener(
-    "wheel",
-    (event) => {
-      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-      const atStart = viewport.scrollLeft <= 1;
-      const atEnd = viewport.scrollLeft >= maxScroll() - 1;
-      if ((event.deltaY < 0 && atStart) || (event.deltaY > 0 && atEnd)) return;
-      event.preventDefault();
-      viewport.scrollLeft += event.deltaY;
-    },
-    { passive: false },
-  );
-
-  let pointer = null;
-  let startX = 0;
-  let startScroll = 0;
-  let dragged = false;
-
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") return;
-
-    // Do not start drag-capture from interactive controls. Capturing the pointer
-    // from a link can prevent the browser's native navigation from firing.
-    if (
-      event.target instanceof Element &&
-      event.target.closest("a, button, input, textarea, select, summary, [role='button']")
-    )
-      return;
-
-    pointer = event.pointerId;
-    startX = event.clientX;
-    startScroll = viewport.scrollLeft;
-    dragged = false;
-    viewport.setPointerCapture(pointer);
+  // Native horizontal scrolling handles touch, pen, trackpad and Shift + wheel.
+  // Delay mouse capture until actual movement so clicks and modifier keys still work.
+  let drag, suppressClick = false;
+  list.addEventListener("dragstart", event => { if (!grid) event.preventDefault(); });
+  list.addEventListener("pointerdown", event => {
+    suppressClick = false;
+    if (grid || event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { x: event.clientX, left: list.scrollLeft, id: event.pointerId };
   });
-  viewport.addEventListener("pointermove", (event) => {
-    if (event.pointerId !== pointer) return;
-    const delta = event.clientX - startX;
-    if (Math.abs(delta) > 5) dragged = true;
-    viewport.scrollLeft = startScroll - delta;
+  window.addEventListener("pointermove", event => {
+    if (!drag || drag.id !== event.pointerId || !event.buttons) return;
+    const delta = drag.x - event.clientX;
+    if (!suppressClick && Math.abs(delta) < 6) return;
+    if (!suppressClick) {
+      suppressClick = true;
+      list.classList.add("dragging");
+      list.setPointerCapture(event.pointerId);
+    }
+    list.scrollLeft = drag.left + delta;
   });
-  const release = (event) => {
-    if (event.pointerId !== pointer) return;
-    try { viewport.releasePointerCapture(pointer); } catch {}
-    pointer = null;
-  };
-  viewport.addEventListener("pointerup", release);
-  viewport.addEventListener("pointercancel", release);
-  viewport.addEventListener(
-    "click",
-    (event) => {
-      if (!dragged) return;
-      event.preventDefault();
-      event.stopPropagation();
-      dragged = false;
-    },
-    true,
-  );
-
-  let queued = false;
-  const scheduleUpdate = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      update();
-    });
-  };
-  viewport.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate, { passive: true });
-  update();
+  function finish(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag = null;
+    if (!suppressClick) return;
+    const position = index();
+    list.classList.remove("dragging");
+    go(position);
+    setTimeout(() => { suppressClick = false; }, 0);
+  }
+  window.addEventListener("pointerup", finish);
+  window.addEventListener("pointercancel", finish);
+  list.addEventListener("click", event => {
+    if (suppressClick) event.preventDefault();
+  }, true);
 })();
