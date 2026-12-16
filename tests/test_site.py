@@ -140,7 +140,14 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn(text,home)
         self.assertIn('id="watermark" aria-hidden="true"',home)
         self.assertIn('Pause background rotation',home)
-        self.assertIn('prefers-reduced-motion: no-preference',(ROOT/'style.css').read_text())
+        css=(ROOT/'style.css').read_text()
+        self.assertIn('prefers-reduced-motion: no-preference',css)
+        self.assertIn('#watermark.rotating:not(.paused)::before',css)
+        self.assertIn('/assets/topium-turn.gif',css)
+        loop=(ROOT/'assets/topium-turn.gif').read_bytes()
+        self.assertIn(b'NETSCAPE2.0',loop)
+        self.assertGreater(loop.count(b'\x21\xf9\x04'), 1)
+        self.assertLess(len(loop), 200_000)
 
     def test_visible_results(self):
         profile=(ROOT/'index.html').read_text().split('id="academics"')[1].split('</section>')[0]

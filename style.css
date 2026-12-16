@@ -634,13 +634,13 @@ button { background: none; border: 0; padding: 0; }
   background: url("/assets/logo-mark.svg") center / contain no-repeat;
 }
 #watermark ~ main, #watermark ~ footer { position: relative; }
-@keyframes turn {
-  from { transform: perspective(1100px) rotateY(0turn); }
-  to { transform: perspective(1100px) rotateY(1turn); }
-}
+/* The 83-frame loop is cut from the original rotation. Only fetch it for motion. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  #watermark.rotating::before { animation: turn 36s linear infinite; }
-  #watermark.rotating.paused::before { animation-play-state: paused; }
+  #watermark.rotating:not(.paused)::before {
+    background-image: url("/assets/topium-turn.gif");
+    filter: none;
+  }
+  [data-theme=dark] #watermark.rotating:not(.paused)::before { filter: invert(1); }
 }
 @media (prefers-reduced-motion: reduce), print {
   #backgroundToggle { display: none; }
