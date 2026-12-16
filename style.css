@@ -625,28 +625,26 @@ button { background: none; border: 0; padding: 0; }
 
 /* A single copy of the header mark, behind the page and outside its layout. */
 #watermark {
-  position: fixed; top: 42%; left: 35%; transform: translate(-50%, -50%);
+  position: fixed; top: 42%; left: 42%; transform: translate(-50%, -50%);
   width: min(35vw, 30rem, 60vh); aspect-ratio: 1; pointer-events: none;
-  opacity: .055;
-}
-#watermark::before {
-  content: ""; position: absolute; inset: 0; filter: var(--brand-tone);
-  background: url("/assets/logo-mark.svg") center / contain no-repeat;
+  opacity: .16;
 }
 #watermark ~ main, #watermark ~ footer { position: relative; }
-/* The 83-frame loop is cut from the original rotation. Only fetch it for motion. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  #watermark.rotating:not(.paused)::before {
-    background-image: url("/assets/topium-turn.gif");
-    filter: none;
-  }
-  [data-theme=dark] #watermark.rotating:not(.paused)::before { filter: invert(1); }
+#watermark img {
+  width: 100%; height: 100%; filter: var(--brand-tone);
+  animation: logo-spin 4s linear infinite;
 }
-@media (prefers-reduced-motion: reduce), print {
-  #backgroundToggle { display: none; }
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+#watermark.paused img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  /* Override the site's motion reset only on an explicit press of Play. */
+  #watermark.opted-in img { animation: logo-spin 4s linear infinite !important; }
 }
 @media print {
-  #watermark { display: none; }
+  #backgroundToggle, #watermark { display: none; }
 }
 
 .drawing .arm { background: #fafaf7; border-radius: .6rem; }
@@ -764,7 +762,7 @@ button { background: none; border: 0; padding: 0; }
   :root[data-theme] .nav:not(.nav-ready) .nav-menu { display: none; }
   #theme { order: 0; margin-left: auto; }
   #backgroundToggle { order: 0; }
-  #watermark { left: 73%; top: 32%; width: min(72vw, 22rem); opacity: .045; }
+  #watermark { left: 73%; top: 32%; width: min(72vw, 22rem); opacity: .14; }
   .hero.shell { grid-template-columns: 1fr; padding-block: 2.25rem 1.85rem; gap: 1.5rem; }
   .intro h1 { font-size: clamp(2.5rem, 13vw, 4.6rem); margin-block: 1rem; }
   .intro-text { max-width: 50ch; }

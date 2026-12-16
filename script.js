@@ -131,19 +131,23 @@
 
 })();
 
-// The decorative mark is static until its pause control is available.
+// Keep Play available even when the device requests reduced motion.
 (() => {
   const mark = document.getElementById("watermark");
   const button = document.getElementById("backgroundToggle");
   if (!mark || !button) return;
-  button.hidden = false;
-  mark.classList.add("rotating");
-  button.addEventListener("click", () => {
-    const paused = mark.classList.toggle("paused");
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  function setPaused(paused) {
+    mark.classList.toggle("paused", paused);
+    mark.classList.toggle("opted-in", preference.matches && !paused);
     button.classList.toggle("paused", paused);
-    button.title = paused ? "Resume background rotation" : "Pause background rotation";
+    button.title = paused ? "Play background rotation" : "Pause background rotation";
     button.setAttribute("aria-label", button.title);
-  });
+  }
+  setPaused(preference.matches);
+  button.hidden = false;
+  button.addEventListener("click", () => setPaused(!mark.classList.contains("paused")));
+  preference.addEventListener("change", () => setPaused(preference.matches));
 })();
 
 // One collection serves both the sliding view and the complete, filterable grid.
