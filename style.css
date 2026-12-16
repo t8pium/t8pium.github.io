@@ -619,13 +619,16 @@ button { background: none; border: 0; padding: 0; }
 #theme .sun, [data-theme=dark] #theme .moon { display: none; }
 [data-theme=dark] #theme .sun { display: block; }
 
-/* White in the video blends into the page in either palette. */
+/* Normalize the off-white video matte before blending and fade its outer margin. */
 #backgroundLoop {
-  position: fixed; top: 42%; left: 42%; transform: translate(-50%, -50%);
+  position: fixed; top: 50%; left: 42%; transform: translate(-50%, -50%);
   width: min(35vw, 30rem, 60vh); height: auto; aspect-ratio: 1;
-  pointer-events: none; opacity: .17; mix-blend-mode: multiply;
+  pointer-events: none; opacity: .17; filter: brightness(1.12); mix-blend-mode: multiply;
+  --edge: transparent, #000 4%, #000 96%, transparent;
+  mask-image: linear-gradient(to right, var(--edge)), linear-gradient(to bottom, var(--edge));
+  mask-composite: intersect;
 }
-[data-theme=dark] #backgroundLoop { filter: invert(1); mix-blend-mode: screen; }
+[data-theme=dark] #backgroundLoop { filter: brightness(1.12) invert(1); mix-blend-mode: screen; }
 #backgroundLoop ~ main, #backgroundLoop ~ footer { position: relative; }
 @media print {
   #backgroundLoop { display: none; }
@@ -745,7 +748,7 @@ button { background: none; border: 0; padding: 0; }
   /* Reserve the single-row mobile header while deferred controls initialize. */
   :root[data-theme] .nav:not(.nav-ready) .nav-menu { display: none; }
   #theme { order: 0; margin-left: auto; }
-  #backgroundLoop { left: 73%; top: 32%; width: min(72vw, 22rem); opacity: .16; }
+  #backgroundLoop { left: 73%; top: 45%; width: min(72vw, 22rem); opacity: .16; }
   .hero.shell { grid-template-columns: 1fr; padding-block: 2.25rem 1.85rem; gap: 1.5rem; }
   .intro h1 { font-size: clamp(2.5rem, 13vw, 4.6rem); margin-block: 1rem; }
   .intro-text { max-width: 50ch; }
