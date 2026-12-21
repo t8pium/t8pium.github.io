@@ -34,7 +34,7 @@ The build validates all pages and exports production assets to `_site/`. For dep
 - `research.css` — study tables, experiment links, commands and evidence summaries.
 - `report.css` — the long-form standalone research report.
 - `script.js` — progressive enhancements for mobile navigation, section indication, the Studio diagram, horizontal gallery and project filters. All entries and links are readable with JavaScript disabled.
-- `projects/` — six software/hardware case studies plus the FVG study and ten methodology/experiment pages.
+- `projects/` — seven software/hardware case studies plus the FVG study and ten methodology/experiment pages.
 - `writing/` — three listed working outlines. Three additional outlines and their illustrations remain in source only. To list another, update LISTED_WRITINGS in scripts/check_export.py, the home shelf, related links, sitemap and tests.
 - `fvg-predictive-strength/` — static MNQ report and separate public Nasdaq replication status.
 - `assets/` — local project artwork, a generated editorial collage in two WebP sizes, six geometric writing covers, a social preview and self-hosted Manrope, IBM Plex Mono and Newsreader with their OFL licenses. The collage is illustrative. The Studio screenshot, prototype photos and plotted results provide project evidence.
