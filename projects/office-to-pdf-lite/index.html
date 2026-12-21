@@ -42,7 +42,7 @@
 <p>I wanted lecture slides to open in a lightweight PDF reader without installing a full Office suite. This utility converts an Office document on demand, saves the PDF beside it and launches SumatraPDF.</p>
 <div class="hero-actions">
 <a class="button button--primary" href="https://github.com/t8pium/office-to-pdf-lite">Source and setup</a>
-<a class="text-link" href="https://github.com/t8pium/office-to-pdf-lite/releases/tag/v0.1.1-preview">Preview v0.1.1</a>
+<a class="text-link" href="https://github.com/t8pium/office-to-pdf-lite/releases/tag/v0.1.2-preview">Preview v0.1.2</a>
 </div></div>
 <aside class="page-panel"><figure><img src="/assets/covers/office-to-pdf-lite.svg" width="1200" height="675" style="width:100%;height:auto" alt="Illustration showing PPTX, DOCX and XLSX documents being converted to a PDF." />
 <figcaption class="cover-caption">Workflow illustration · Not an application screenshot</figcaption></figure></aside>
@@ -55,8 +55,8 @@
 <p>These checks do not guarantee faithful rendering or recoverability. PDF conversion can lose animations, formulas, layout and editability; important documents need backups.</p>
 </div></div></section>
 <section class="page-content shell"><div class="page-section-grid"><h2>Testing and limits</h2><div>
-<p>The original PPTX-only version worked on my own Windows laptop, including automatic conversion, opening the PDF and recycling a disposable presentation. The expanded preview adds Word and Excel support. The v0.1.1 Windows build passed <a href="https://github.com/t8pium/office-to-pdf-lite/actions/runs/50812924233">17 synthetic checks and three real-engine conversions</a> with a verified upstream office2pdf v0.12.1 binary. Generated PowerPoint, Word and Excel files were preserved byte-for-byte, and their PDFs passed expected-text and page-count checks. Actual SumatraPDF display, complex document fidelity and Recycle Bin behavior in the expanded version still need local verification.</p>
-<p><a href="https://github.com/t8pium/office-to-pdf-lite/releases/download/v0.1.1-preview/OfficeToPdfLite-Sample-Documents.zip">Inspect the test documents and resulting PDFs</a> · <a href="https://github.com/t8pium/office-to-pdf-lite/releases/download/v0.1.1-preview/SHA256SUMS.txt">Download checksum</a>.</p>
+<p>The original PPTX-only version worked on my own Windows laptop, including automatic conversion, opening the PDF and recycling a disposable presentation. The expanded preview adds Word and Excel support. The v0.1.2 Windows build passed <a href="https://github.com/t8pium/office-to-pdf-lite/actions/runs/50879183647">17 synthetic checks and three real-engine conversions</a> with a verified upstream office2pdf v0.12.1 binary. Generated PowerPoint, Word and Excel files were preserved byte-for-byte, and their PDFs passed expected-text and page-count checks. The compiled wrapper also launched real SumatraPDF 3.6.1 processes with the expected PDF paths, and an opt-in disposable PPTX was recycled and restored with matching SHA-256. Visible SumatraPDF rendering, complex document fidelity and behavior on individual PCs still need local verification. The wrapper is released under the <a href="https://github.com/t8pium/office-to-pdf-lite/blob/main/LICENSE">MIT license</a>.</p>
+<p><a href="https://github.com/t8pium/office-to-pdf-lite/releases/download/v0.1.2-preview/OfficeToPdfLite-Sample-Documents.zip">Inspect the test documents and resulting PDFs</a> · <a href="https://github.com/t8pium/office-to-pdf-lite/releases/download/v0.1.2-preview/SHA256SUMS.txt">Download checksum</a>.</p>
 <p>No comparative memory or speed benchmark is claimed.</p>
 <p class="page-eyebrow">C# / .NET Framework / Windows / office2pdf / SumatraPDF</p>
 </div></div></section>
