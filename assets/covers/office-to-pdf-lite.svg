@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Office documents converted to PDF">
+<rect width="1200" height="675" fill="#12161b"/>
+<g stroke="#485561" stroke-width="4" stroke-linejoin="round">
+<path d="M112 170H314L359 215V458H112Z" fill="#26333c"/>
+<path d="M314 170V215H359" fill="#384650"/>
+<path d="M215 114H417L462 159V402H215Z" fill="#22363e"/>
+<path d="M417 114V159H462" fill="#334953"/>
+<path d="M318 218H520L565 263V506H318Z" fill="#291f27"/>
+<path d="M520 218V263H565" fill="#45303a"/>
+</g>
+<g font-family="system-ui, sans-serif" font-size="32" font-weight="700" letter-spacing="2">
+<text x="140" y="430" fill="#a7c7a0">XLSX</text>
+<text x="243" y="190" fill="#8eb7e1">DOCX</text>
+<text x="345" y="477" fill="#f5bf64">PPTX</text>
+</g>
+<g stroke="#8c737e" stroke-width="5" fill="none" stroke-linecap="round"><rect x="350" y="283" width="150" height="94" rx="6"/><path d="M363 393H519"/></g>
+<g fill="none" stroke="#64d1c5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M606 335H772"/><path d="M744 306L774 335 744 364"/></g>
+<g>
+<path d="M826 132H1018L1084 198V535H826Z" fill="#19242b" stroke="#64d1c5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M1018 132V198H1084" fill="#253d41" stroke="#64d1c5" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#51616a" stroke-width="6" stroke-linecap="round"><path d="M859 249H1047M859 275H1010M859 301H1030M859 350H1047M859 376H1005"/></g>
+<rect x="849" y="421" width="210" height="80" rx="9" fill="#64d1c5"/>
+<text x="954" y="474" fill="#12161b" font-size="39" font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="4">PDF</text>
+</g>
+</svg>
