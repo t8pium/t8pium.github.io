@@ -42,20 +42,21 @@
 <p>I wanted lecture slides to open in a lightweight PDF reader without installing a full Office suite. This utility converts an Office document on demand, saves the PDF beside it and launches SumatraPDF.</p>
 <div class="hero-actions">
 <a class="button button--primary" href="https://github.com/t8pium/office-to-pdf-lite">Source and setup</a>
-<a class="text-link" href="https://github.com/t8pium/office-to-pdf-lite/releases/tag/v0.1.0-preview">Preview release</a>
+<a class="text-link" href="https://github.com/t8pium/office-to-pdf-lite/releases/tag/v0.1.1-preview">Preview v0.1.1</a>
 </div></div>
 <aside class="page-panel"><figure><img src="/assets/covers/office-to-pdf-lite.svg" width="1200" height="675" style="width:100%;height:auto" alt="Illustration showing PPTX, DOCX and XLSX documents being converted to a PDF." />
 <figcaption class="cover-caption">Workflow illustration · Not an application screenshot</figcaption></figure></aside>
 </div></section>
 <section class="page-content shell"><div class="page-section-grid">
-<h2>How it works</h2><div><p>Windows opens the C# wrapper through a file association. The wrapper calls the standalone office2pdf engine on a temporary copy, checks for a plausible completed PDF, creates the new file without overwriting an existing PDF and starts SumatraPDF. The wrapper exits when its work is done.</p>
+<h2>How it works</h2><div><p>Windows opens the C# wrapper through a file association. The wrapper calls the standalone office2pdf engine on a temporary copy, checks for a plausible completed PDF, verifies the copied file's hash, creates the new file without overwriting an existing PDF and starts SumatraPDF. The wrapper exits when its work is done.</p>
 <p>The conversion and PDF viewer are separate third-party tools. The wrapper does not need to stay running in the background, and the installer does not change default applications automatically.</p></div></div></section>
 <section class="page-content shell"><div class="page-section-grid"><h2>Keeping the originals safe</h2><div>
 <p>All originals are kept by default. If someone explicitly enables PPTX recycling after testing, the wrapper requests the Windows Recycle Bin only after successful conversion and PDF-reader launch, with basic output, diagnostics, source-hash and path checks. DOCX and XLSX originals are always preserved.</p>
 <p>These checks do not guarantee faithful rendering or recoverability. PDF conversion can lose animations, formulas, layout and editability; important documents need backups.</p>
 </div></div></section>
 <section class="page-content shell"><div class="page-section-grid"><h2>Testing and limits</h2><div>
-<p>The original PPTX-only version worked on my own Windows laptop, including automatic conversion, opening the PDF and recycling a disposable presentation. The expanded preview adds Word and Excel support. The Windows build passed <a href="https://github.com/t8pium/office-to-pdf-lite/actions/runs/50811305530">13 synthetic checks</a> using a fake converter and reader to test routing and preservation rules; real DOCX/XLSX rendering, complex slide fidelity and Recycle Bin behavior in the expanded version still need local verification.</p>
+<p>The original PPTX-only version worked on my own Windows laptop, including automatic conversion, opening the PDF and recycling a disposable presentation. The expanded preview adds Word and Excel support. The v0.1.1 Windows build passed <a href="https://github.com/t8pium/office-to-pdf-lite/actions/runs/50812924233">17 synthetic checks and three real-engine conversions</a> with a verified upstream office2pdf v0.12.1 binary. Generated PowerPoint, Word and Excel files were preserved byte-for-byte, and their PDFs passed expected-text and page-count checks. Actual SumatraPDF display, complex document fidelity and Recycle Bin behavior in the expanded version still need local verification.</p>
+<p><a href="https://github.com/t8pium/office-to-pdf-lite/releases/download/v0.1.1-preview/OfficeToPdfLite-Sample-Documents.zip">Inspect the test documents and resulting PDFs</a> · <a href="https://github.com/t8pium/office-to-pdf-lite/releases/download/v0.1.1-preview/SHA256SUMS.txt">Download checksum</a>.</p>
 <p>No comparative memory or speed benchmark is claimed.</p>
 <p class="page-eyebrow">C# / .NET Framework / Windows / office2pdf / SumatraPDF</p>
 </div></div></section>
