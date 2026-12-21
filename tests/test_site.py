@@ -109,7 +109,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('id="elbow"',home)
         self.assertIn('id="elbow"',(ROOT/'projects/manipulator-studio/index.html').read_text())
         cards=re.findall(r'<li data-fields=.*?</li>',home,re.S)
-        self.assertEqual(len(cards),7)
+        self.assertEqual(len(cards),8)
         for card in cards:
             self.assertRegex(card,r'<img |<figure class="result"')
             self.assertIn('class="chips"',card)
@@ -187,6 +187,16 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Physical testing pending',usb)
         self.assertIn('/projects/usb-intro/',home)
         self.assertIn('/projects/usb-intro/',(ROOT/'sitemap.xml').read_text())
+
+    def test_office_to_pdf_lite_project(self):
+        case=(ROOT/'projects/office-to-pdf-lite/index.html').read_text()
+        home=(ROOT/'index.html').read_text()
+        self.assertIn('View all 8 projects',home)
+        self.assertIn('/projects/office-to-pdf-lite/',home)
+        self.assertIn('https://github.com/t8pium/office-to-pdf-lite',case)
+        self.assertIn('DOCX and XLSX originals are always preserved',case)
+        self.assertIn('still need local verification',case)
+        self.assertIn('/projects/office-to-pdf-lite/',(ROOT/'sitemap.xml').read_text())
 
     def test_deep_links_preserved(self):
         ids=Page((ROOT/'index.html').read_text()).ids
